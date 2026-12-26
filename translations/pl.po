@@ -1,0 +1,252 @@
+# Hyperdrones Polish translation.
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: Hyperdrones\n"
+"Language-Team: \n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,ConfigDescription"
+msgid "Your own game's preferences; they change nothing for other players."
+msgstr "Ustawienia tylko twojej gry; nie zmieniają nic u innych graczy."
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,ConfigName"
+msgid "Hyperdrones"
+msgstr "Hyperdrones"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,Drone"
+msgid "Hyperdrone Mk.{0}"
+msgstr "Hyperdrone Mk.{0}"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,DroneFlux"
+msgid "Hyperdrone Flux"
+msgstr "Hyperdrone Flux"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,DroneInfo"
+msgid "Carries {0} stacks at {1} times the speed of the vanilla drone, and lands and takes off in {2} seconds. Uses the same fuel per trip. Place it on any drone port."
+msgstr "Przenosi {0} stosów z prędkością {1} razy większą niż zwykły dron, a ląduje i startuje w {2} s. Zużywa tyle samo paliwa na lot. Można go umieścić na dowolnej stacji drona."
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,HyperTab"
+msgid "Hyper"
+msgstr "Hyper"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,HyperTabName"
+msgid "Show in the Hyper build menu tab"
+msgstr "Pokazuj w zakładce „Hyper” menu budowy"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,HyperTabTip"
+msgid "Off: ports and drones sit beside the game's own.\n\nOn: they move to their own Hyper tab, which the other Hyper mods share when installed."
+msgstr "Wyłączone: porty i drony są obok tych z gry.\n\nWłączone: trafiają do własnej karty Hyper, wspólnej z innymi modami Hyper, jeśli są zainstalowane."
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,Port"
+msgid "Hyper Drone Port Mk.{0}"
+msgstr "Hyper Drone Port Mk.{0}"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,PortFlux"
+msgid "Hyper Drone Port Flux"
+msgstr "Hyper Drone Port Flux"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,PortInfo"
+msgid "Stores {0} stacks each way, two loads of a drone of its tier. Give its drone a route to as many ports as you like, vanilla ones included: in turn or where stock is lowest, with stock targets and a load to wait for."
+msgstr "Mieści {0} stosów w każdą stronę, czyli dwa ładunki drona tego samego poziomu. Wyznacz dronowi trasę do dowolnej liczby stacji, także zwykłych: po kolei albo tam, gdzie zapas jest najmniejszy, z docelowymi zapasami i ładunkiem, na który ma czekać."
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,Research"
+msgid "Hyperdrones Mk.{0}"
+msgstr "Hyperdrones Mk.{0}"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,ResearchFlux"
+msgid "Hyperdrones Flux"
+msgstr "Hyperdrones Flux"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,ResearchInfo"
+msgid "Unlocks the {0} and the {1}: {2} stacks a trip at {3} times the vanilla speed."
+msgstr "Odblokowuje {0} i {1}: {2} stosów na lot z prędkością {3} razy większą niż zwykła."
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,ResearchTree"
+msgid "Hyperdrones"
+msgstr "Hyperdrones"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,ResearchTreeInfo"
+msgid "Faster drones that carry more, and ports that send them to many places."
+msgstr "Szybsze drony, które przenoszą więcej, i stacje, które wysyłają je w wiele miejsc."
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,Section"
+msgid "Hyperdrones"
+msgstr "Hyperdrones"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiAdd"
+msgid "Add"
+msgstr "Dodaj"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiBoth"
+msgid "Both"
+msgstr "Oba"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiCancel"
+msgid "Cancel"
+msgstr "Anuluj"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiDistance"
+msgid "{0} m"
+msgstr "{0} m"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiDropOff"
+msgid "Drop off"
+msgstr "Dostawa"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiGoing"
+msgid "Serving {0}"
+msgstr "Obsługuje: {0}"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiHint"
+msgid "A stop is skipped once its port holds the items to keep, or has no room for the load if that is blank. A changed route counts from the drone's next landing here."
+msgstr "Przystanek jest pomijany, gdy jego stacja ma zapas do utrzymania albo nie ma miejsca na ładunek, jeśli pole jest puste. Zmieniona trasa obowiązuje od następnego lądowania drona tutaj."
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiHintPickUp"
+msgid "A stop with items to pick up is visited even when it needs nothing. Waiting for a load counts the items there too."
+msgstr "Przystanek z przedmiotami do odbioru jest odwiedzany, nawet gdy niczego nie potrzebuje. Oczekiwanie na ładunek uwzględnia też przedmioty na miejscu."
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiKeepFull"
+msgid "Until full"
+msgstr "Do pełna"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiKeys"
+msgid "{0} or Esc closes without saving"
+msgstr "{0} lub Esc – zamknij bez zapisywania"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiLoad"
+msgid "WAIT FOR A LOAD OF (%)"
+msgstr "CZEKAJ NA ŁADUNEK (%)"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiLoadAny"
+msgid "Any"
+msgstr "Dowolny"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiLowest"
+msgid "Lowest stock"
+msgstr "Najmniejszy zapas"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiNoDrone"
+msgid "This port has no drone. Build one on it."
+msgstr "Ta stacja nie ma drona. Zbuduj go na niej."
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiNoPorts"
+msgid "No other ports to add."
+msgstr "Brak innych stacji do dodania."
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiNoRoute"
+msgid "No route: works as a vanilla port. Add stops to make one."
+msgstr "Brak trasy: działa jak zwykła stacja. Dodaj przystanki, aby ją utworzyć."
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiNoStops"
+msgid "None yet. Add ports from the list on the right."
+msgstr "Jeszcze żadnych. Dodaj stacje z listy po prawej."
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiOrder"
+msgid "NEXT STOP"
+msgstr "NASTĘPNY PRZYSTANEK"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiPickUp"
+msgid "Pick up"
+msgstr "Odbiór"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiPortMenu"
+msgid "Port menu"
+msgstr "Menu stacji"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiPorts"
+msgid "OTHER PORTS"
+msgstr "INNE STACJE"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiSave"
+msgid "Save"
+msgstr "Zapisz"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiSearch"
+msgid "Search"
+msgstr "Szukaj"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiStop"
+msgid "{0}. {1}"
+msgstr "{0}. {1}"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiStops"
+msgid "STOPS, AND THE ITEMS TO KEEP AT EACH"
+msgstr "PRZYSTANKI I ZAPAS DO UTRZYMANIA NA KAŻDYM"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiTurns"
+msgid "In turn"
+msgstr "Po kolei"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiUnnamed"
+msgid "Unnamed port"
+msgstr "Stacja bez nazwy"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiWait"
+msgid "BUT NO LONGER THAN (S)"
+msgstr "ALE NIE DŁUŻEJ NIŻ (S)"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiWaitForever"
+msgid "No limit"
+msgstr "Bez limitu"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiWaitLoad"
+msgid "Waiting for a big enough load."
+msgstr "Czeka na wystarczająco duży ładunek."
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiWaitStock"
+msgid "Waiting: every stop has what it needs."
+msgstr "Czeka: każdy przystanek ma to, czego potrzebuje."
+

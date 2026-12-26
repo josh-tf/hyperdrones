@@ -1,0 +1,5 @@
+dist/
+out/
+Hyperdrones/Content/
+/vanilla
+__pycache__/

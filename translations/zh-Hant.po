@@ -1,0 +1,252 @@
+# Hyperdrones Chinese (Traditional) translation.
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: Hyperdrones\n"
+"Language-Team: \n"
+"Language: zh-Hant\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,ConfigDescription"
+msgid "Your own game's preferences; they change nothing for other players."
+msgstr "僅限你自己遊戲的偏好設定，不會影響其他玩家。"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,ConfigName"
+msgid "Hyperdrones"
+msgstr "Hyperdrones"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,Drone"
+msgid "Hyperdrone Mk.{0}"
+msgstr "Hyperdrone Mk.{0}"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,DroneFlux"
+msgid "Hyperdrone Flux"
+msgstr "Hyperdrone Flux"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,DroneInfo"
+msgid "Carries {0} stacks at {1} times the speed of the vanilla drone, and lands and takes off in {2} seconds. Uses the same fuel per trip. Place it on any drone port."
+msgstr "以一般無人機 {1} 倍的速度運送 {0} 組物品，{2} 秒即可降落和起飛。每次飛行消耗的燃料相同。可放置在任何無人機停機坪上。"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,HyperTab"
+msgid "Hyper"
+msgstr "Hyper"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,HyperTabName"
+msgid "Show in the Hyper build menu tab"
+msgstr "顯示在建造選單的 Hyper 分頁中"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,HyperTabTip"
+msgid "Off: ports and drones sit beside the game's own.\n\nOn: they move to their own Hyper tab, which the other Hyper mods share when installed."
+msgstr "關閉：無人機港和無人機位於遊戲內建項目旁邊。\n\n開啟：移至單獨的 Hyper 分頁，與已安裝的其他 Hyper 模組共用。"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,Port"
+msgid "Hyper Drone Port Mk.{0}"
+msgstr "Hyper Drone Port Mk.{0}"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,PortFlux"
+msgid "Hyper Drone Port Flux"
+msgstr "Hyper Drone Port Flux"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,PortInfo"
+msgid "Stores {0} stacks each way, two loads of a drone of its tier. Give its drone a route to as many ports as you like, vanilla ones included: in turn or where stock is lowest, with stock targets and a load to wait for."
+msgstr "進出貨各可存放 {0} 組，相當於同級無人機的兩次載貨量。可為其無人機設定路線，前往任意數量的停機坪，包括一般停機坪：依序前往，或前往庫存最低處，並可設定目標庫存和等待的裝載量。"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,Research"
+msgid "Hyperdrones Mk.{0}"
+msgstr "Hyperdrones Mk.{0}"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,ResearchFlux"
+msgid "Hyperdrones Flux"
+msgstr "Hyperdrones Flux"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,ResearchInfo"
+msgid "Unlocks the {0} and the {1}: {2} stacks a trip at {3} times the vanilla speed."
+msgstr "解鎖 {0} 和 {1}：每次運送 {2} 組，速度是一般的 {3} 倍。"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,ResearchTree"
+msgid "Hyperdrones"
+msgstr "Hyperdrones"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,ResearchTreeInfo"
+msgid "Faster drones that carry more, and ports that send them to many places."
+msgstr "更快、載貨更多的無人機，以及能將其派往多個地點的停機坪。"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,Section"
+msgid "Hyperdrones"
+msgstr "Hyperdrones"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiAdd"
+msgid "Add"
+msgstr "新增"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiBoth"
+msgid "Both"
+msgstr "兩者"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiCancel"
+msgid "Cancel"
+msgstr "取消"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiDistance"
+msgid "{0} m"
+msgstr "{0} 公尺"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiDropOff"
+msgid "Drop off"
+msgstr "送貨"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiGoing"
+msgid "Serving {0}"
+msgstr "正在為 {0} 送貨"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiHint"
+msgid "A stop is skipped once its port holds the items to keep, or has no room for the load if that is blank. A changed route counts from the drone's next landing here."
+msgstr "當站點停機坪已有要保持的數量時會略過該站點；若留空，則在停機坪放不下整批貨物時略過。變更後的路線從無人機下次在此降落時生效。"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiHintPickUp"
+msgid "A stop with items to pick up is visited even when it needs nothing. Waiting for a load counts the items there too."
+msgstr "有物品可取的站點即使不缺貨也會前往。等待裝載量時，也會計入該站點的物品。"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiKeepFull"
+msgid "Until full"
+msgstr "直到裝滿"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiKeys"
+msgid "{0} or Esc closes without saving"
+msgstr "按 {0} 或 Esc 關閉且不儲存"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiLoad"
+msgid "WAIT FOR A LOAD OF (%)"
+msgstr "等待裝載量達到（%）"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiLoadAny"
+msgid "Any"
+msgstr "不限"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiLowest"
+msgid "Lowest stock"
+msgstr "庫存最低"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiNoDrone"
+msgid "This port has no drone. Build one on it."
+msgstr "此停機坪沒有無人機。請在上面建造一架。"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiNoPorts"
+msgid "No other ports to add."
+msgstr "沒有其他可新增的停機坪。"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiNoRoute"
+msgid "No route: works as a vanilla port. Add stops to make one."
+msgstr "沒有路線：與一般停機坪相同。新增站點即可建立路線。"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiNoStops"
+msgid "None yet. Add ports from the list on the right."
+msgstr "尚無站點。請從右側清單新增停機坪。"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiOrder"
+msgid "NEXT STOP"
+msgstr "下一站"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiPickUp"
+msgid "Pick up"
+msgstr "取貨"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiPortMenu"
+msgid "Port menu"
+msgstr "停機坪選單"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiPorts"
+msgid "OTHER PORTS"
+msgstr "其他停機坪"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiSave"
+msgid "Save"
+msgstr "儲存"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiSearch"
+msgid "Search"
+msgstr "搜尋"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiStop"
+msgid "{0}. {1}"
+msgstr "{0}. {1}"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiStops"
+msgid "STOPS, AND THE ITEMS TO KEEP AT EACH"
+msgstr "站點及各站點要保持的物品數量"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiTurns"
+msgid "In turn"
+msgstr "依序前往"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiUnnamed"
+msgid "Unnamed port"
+msgstr "未命名的停機坪"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiWait"
+msgid "BUT NO LONGER THAN (S)"
+msgstr "但最多等待（秒）"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiWaitForever"
+msgid "No limit"
+msgstr "無限制"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiWaitLoad"
+msgid "Waiting for a big enough load."
+msgstr "正在等待足夠的裝載量。"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiWaitStock"
+msgid "Waiting: every stop has what it needs."
+msgstr "等待中：每個站點都已有所需物品。"
+

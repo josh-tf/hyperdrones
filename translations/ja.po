@@ -1,0 +1,252 @@
+# Hyperdrones Japanese translation.
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: Hyperdrones\n"
+"Language-Team: \n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,ConfigDescription"
+msgid "Your own game's preferences; they change nothing for other players."
+msgstr "自分のゲームだけの設定。他のプレイヤーには影響しない。"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,ConfigName"
+msgid "Hyperdrones"
+msgstr "Hyperdrones"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,Drone"
+msgid "Hyperdrone Mk.{0}"
+msgstr "Hyperdrone Mk.{0}"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,DroneFlux"
+msgid "Hyperdrone Flux"
+msgstr "Hyperdrone Flux"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,DroneInfo"
+msgid "Carries {0} stacks at {1} times the speed of the vanilla drone, and lands and takes off in {2} seconds. Uses the same fuel per trip. Place it on any drone port."
+msgstr "{0}スタックを通常のドローンの{1}倍の速度で運び、{2}秒で着陸・離陸する。1回の飛行で使う燃料は同じ。どのドローンポートにも設置できる。"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,HyperTab"
+msgid "Hyper"
+msgstr "Hyper"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,HyperTabName"
+msgid "Show in the Hyper build menu tab"
+msgstr "建設メニューのHyperタブに表示"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,HyperTabTip"
+msgid "Off: ports and drones sit beside the game's own.\n\nOn: they move to their own Hyper tab, which the other Hyper mods share when installed."
+msgstr "オフ：ポートとドローンはゲーム本来のものの隣に並ぶ。\n\nオン：専用のHyperタブに移動する。他のHyper Modも導入していれば共有する。"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,Port"
+msgid "Hyper Drone Port Mk.{0}"
+msgstr "Hyper Drone Port Mk.{0}"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,PortFlux"
+msgid "Hyper Drone Port Flux"
+msgstr "Hyper Drone Port Flux"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,PortInfo"
+msgid "Stores {0} stacks each way, two loads of a drone of its tier. Give its drone a route to as many ports as you like, vanilla ones included: in turn or where stock is lowest, with stock targets and a load to wait for."
+msgstr "搬入・搬出それぞれ{0}スタックを保管する。同じティアのドローンの積荷2回分にあたる。ドローンには、通常のポートも含めて好きな数のポートを巡るルートを設定できる。順番に回るか在庫が最も少ない場所へ向かい、在庫目標と出発を待つ積載量も指定できる。"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,Research"
+msgid "Hyperdrones Mk.{0}"
+msgstr "Hyperdrones Mk.{0}"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,ResearchFlux"
+msgid "Hyperdrones Flux"
+msgstr "Hyperdrones Flux"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,ResearchInfo"
+msgid "Unlocks the {0} and the {1}: {2} stacks a trip at {3} times the vanilla speed."
+msgstr "{0}と{1}をアンロックする。1回に{2}スタックを、通常の{3}倍の速度で運ぶ。"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,ResearchTree"
+msgid "Hyperdrones"
+msgstr "Hyperdrones"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,ResearchTreeInfo"
+msgid "Faster drones that carry more, and ports that send them to many places."
+msgstr "より速く、より多く運べるドローンと、それを多くの場所へ送り出すポート。"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,Section"
+msgid "Hyperdrones"
+msgstr "Hyperdrones"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiAdd"
+msgid "Add"
+msgstr "追加"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiBoth"
+msgid "Both"
+msgstr "両方"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiCancel"
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiDistance"
+msgid "{0} m"
+msgstr "{0} m"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiDropOff"
+msgid "Drop off"
+msgstr "配達"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiGoing"
+msgid "Serving {0}"
+msgstr "{0}へ配送中"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiHint"
+msgid "A stop is skipped once its port holds the items to keep, or has no room for the load if that is blank. A changed route counts from the drone's next landing here."
+msgstr "配送先のポートに指定した数のアイテムがあるとき、空欄の場合は積み荷が入る空きがないとき、その配送先を飛ばす。ルートの変更は、ドローンが次にここへ着陸したときから有効になる。"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiHintPickUp"
+msgid "A stop with items to pick up is visited even when it needs nothing. Waiting for a load counts the items there too."
+msgstr "集荷するアイテムがある配送先には、不足がなくても向かう。積荷を待つときは、配送先にあるアイテムも数える。"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiKeepFull"
+msgid "Until full"
+msgstr "満杯まで"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiKeys"
+msgid "{0} or Esc closes without saving"
+msgstr "{0}またはEscで保存せずに閉じる"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiLoad"
+msgid "WAIT FOR A LOAD OF (%)"
+msgstr "待機する積載量 (%)"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiLoadAny"
+msgid "Any"
+msgstr "指定なし"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiLowest"
+msgid "Lowest stock"
+msgstr "在庫が最少"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiNoDrone"
+msgid "This port has no drone. Build one on it."
+msgstr "このポートにはドローンがない。ポート上に作成しよう。"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiNoPorts"
+msgid "No other ports to add."
+msgstr "追加できるポートはほかにない。"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiNoRoute"
+msgid "No route: works as a vanilla port. Add stops to make one."
+msgstr "ルートなし: 通常のポートとして動作する。配送先を追加するとルートになる。"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiNoStops"
+msgid "None yet. Add ports from the list on the right."
+msgstr "まだない。右のリストからポートを追加しよう。"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiOrder"
+msgid "NEXT STOP"
+msgstr "次の配送先"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiPickUp"
+msgid "Pick up"
+msgstr "集荷"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiPortMenu"
+msgid "Port menu"
+msgstr "ポートメニュー"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiPorts"
+msgid "OTHER PORTS"
+msgstr "その他のポート"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiSave"
+msgid "Save"
+msgstr "保存"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiSearch"
+msgid "Search"
+msgstr "検索"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiStop"
+msgid "{0}. {1}"
+msgstr "{0}. {1}"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiStops"
+msgid "STOPS, AND THE ITEMS TO KEEP AT EACH"
+msgstr "配送先と、それぞれに保つアイテム数"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiTurns"
+msgid "In turn"
+msgstr "順番に"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiUnnamed"
+msgid "Unnamed port"
+msgstr "名前のないポート"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiWait"
+msgid "BUT NO LONGER THAN (S)"
+msgstr "最長待ち時間 (秒)"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiWaitForever"
+msgid "No limit"
+msgstr "制限なし"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiWaitLoad"
+msgid "Waiting for a big enough load."
+msgstr "待機中: 積荷が十分になるのを待っている。"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiWaitStock"
+msgid "Waiting: every stop has what it needs."
+msgstr "待機中: すべての配送先が足りている。"
+

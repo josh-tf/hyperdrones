@@ -1,0 +1,39 @@
+{
+  "FileVersion": 3,
+  "Version": 0,
+  "VersionName": "0.1.0",
+  "SemVersion": "0.1.0",
+  "FriendlyName": "Hyperdrones",
+  "Description": "Faster, bigger drones and drone ports in six tiers and a Flux, with routes: one drone serves many ports, takes turns or goes where stock is lowest, and waits until it has a full load.",
+  "CreatedBy": "josh-tf",
+  "CreatedByURL": "https://github.com/josh-tf",
+  "DocsURL": "https://github.com/josh-tf/hyperdrones",
+  "SupportURL": "https://github.com/josh-tf/hyperdrones/issues",
+  "Category": "Transportation",
+  "CanContainContent": true,
+  "EnabledByDefault": true,
+  "IsBetaVersion": true,
+  "GameVersion": ">=520140",
+  "AcceptsAnyRemoteVersion": false,
+  "Modules": [
+    {
+      "Name": "Hyperdrones",
+      "Type": "Runtime",
+      "LoadingPhase": "PostDefault"
+    }
+  ],
+  "LocalizationTargets": [
+    {
+      "Name": "Hyperdrones",
+      "LoadingPolicy": "Always",
+      "ConfigGenerationPolicy": "Never"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "SML",
+      "Enabled": true,
+      "SemVersion": "^3.12.1"
+    }
+  ]
+}
