@@ -132,6 +132,15 @@ TSharedRef<SWidget> UHyperdronesRouteWidget::RebuildWidget()
     };
     LoadField = NumberField(Edited.MinLoad, NSLOCTEXT("Hyperdrones", "UiLoadAny", "Any"));
     WaitField = NumberField(Edited.LongestWait, NSLOCTEXT("Hyperdrones", "UiWaitForever", "No limit"));
+    // A shortcut: 100% and no time limit. Again: any load.
+    const auto FullButton = Action(
+        NSLOCTEXT("Hyperdrones", "UiFullLoad", "Full load"),
+        [this] {
+            LoadField->SetText(NumberOrBlank(WaitsForFull() ? 0 : 100));
+            WaitField->SetText(FText::GetEmpty());
+            return FReply::Handled();
+        },
+        [this] { return WaitsForFull(); });
     const auto Stops = SNew(SVerticalBox) + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)[Caption(NSLOCTEXT("Hyperdrones", "UiStops", "STOPS, AND THE ITEMS TO KEEP AT EACH"))] +
                        SVerticalBox::Slot().AutoHeight()[SNew(SBox).HeightOverride(330)[SNew(SScrollBox) + SScrollBox::Slot()[SAssignNew(StopList, SVerticalBox)]]];
     const auto Ports = SNew(SVerticalBox) + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)[Caption(NSLOCTEXT("Hyperdrones", "UiPorts", "OTHER PORTS"))] +
@@ -149,7 +158,9 @@ TSharedRef<SWidget> UHyperdronesRouteWidget::RebuildWidget()
                  [Labelled(NSLOCTEXT("Hyperdrones", "UiOrder", "NEXT STOP"),
                            SNew(SHorizontalBox) + SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 6, 0)[OrderButton(EHyperdronesOrder::Turns, NSLOCTEXT("Hyperdrones", "UiTurns", "In turn"))] +
                                SHorizontalBox::Slot().AutoWidth()[OrderButton(EHyperdronesOrder::LowestStock, NSLOCTEXT("Hyperdrones", "UiLowest", "Lowest stock"))])] +
-             SHorizontalBox::Slot().FillWidth(1).Padding(0, 0, 14, 0)[Labelled(NSLOCTEXT("Hyperdrones", "UiLoad", "WAIT FOR A LOAD OF (%)"), LoadField.ToSharedRef())] +
+             SHorizontalBox::Slot().FillWidth(1.4f).Padding(0, 0, 14, 0)
+                 [Labelled(NSLOCTEXT("Hyperdrones", "UiLoad", "WAIT FOR A LOAD OF (%)"),
+                           SNew(SHorizontalBox) + SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 6, 0)[FullButton] + SHorizontalBox::Slot().FillWidth(1)[LoadField.ToSharedRef()])] +
              SHorizontalBox::Slot().FillWidth(1)[Labelled(NSLOCTEXT("Hyperdrones", "UiWait", "BUT NO LONGER THAN (S)"), WaitField.ToSharedRef())]] +
         SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 0)
             [Text(NSLOCTEXT("Hyperdrones", "UiHint", "A stop is skipped once its port holds the items to keep, or has no room for the load if that is blank. A changed route counts from the drone's next landing here."), 12,
@@ -260,6 +271,8 @@ void UHyperdronesRouteWidget::NativeConstruct()
     // Focus on the window, not a field, so the Use key closes it straight away.
     SetKeyboardFocus();
 }
+
+bool UHyperdronesRouteWidget::WaitsForFull() const { return Typed(LoadField, 100) == 100 && Typed(WaitField, FHyperdronesRoute::MaxWait) == 0; }
 
 FReply UHyperdronesRouteWidget::Save()
 {

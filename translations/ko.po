@@ -121,6 +121,11 @@ msgid "Drop off"
 msgstr "배송"
 
 #: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiFullLoad"
+msgid "Full load"
+msgstr "가득 적재"
+
+#: HyperdronesWidget.cpp
 msgctxt "Hyperdrones,UiGoing"
 msgid "Serving {0}"
 msgstr "{0}(으)로 운송 중"

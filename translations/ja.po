@@ -121,6 +121,11 @@ msgid "Drop off"
 msgstr "配達"
 
 #: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiFullLoad"
+msgid "Full load"
+msgstr "満載"
+
+#: HyperdronesWidget.cpp
 msgctxt "Hyperdrones,UiGoing"
 msgid "Serving {0}"
 msgstr "{0}へ配送中"

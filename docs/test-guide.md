@@ -1,4 +1,4 @@
-# Testing 0.1.0 in the game
+# Testing 0.1.1 in the game
 
 About 15 minutes. The server checks cover sizes, speeds, routing, cargo and saving. This is for what they can't see. Use a copy of a save.
 
@@ -7,6 +7,6 @@ About 15 minutes. The server checks cover sizes, speeds, routing, cargo and savi
 3. **Window.** Use the port. Search, add three stops, move one, remove one, set items to keep, save, and open it again: all of it is there. Unpicked buttons are grey boxes, picked ones orange.
 4. **Fly.** Watch a landing and a takeoff at Mk.1 and at the Flux. They are quick but smooth, and the wing lights move with the wings.
 5. **Pick up.** Set a stop to **Pick up** with items in its port. The drone leaves home without cargo and brings them back.
-6. **Wait.** Set a load of 100% and no time limit. The window says it is waiting, and the drone leaves once the load is there.
+6. **Wait.** Click **Full load**: the load reads 100 and the time limit is blank. Save. The window says it is waiting, and the drone leaves once the load is there.
 7. **Two players.** The other player sees the lights, and a route one of you saves shows for both. With a route window open, have the other player dismantle a listed port, then search and save: nothing breaks.
 8. **Setting.** **Show in the Hyper build menu tab** on moves everything to the Hyper tab, off moves it back.

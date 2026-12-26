@@ -121,6 +121,11 @@ msgid "Drop off"
 msgstr "Abliefern"
 
 #: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiFullLoad"
+msgid "Full load"
+msgstr "Volle Ladung"
+
+#: HyperdronesWidget.cpp
 msgctxt "Hyperdrones,UiGoing"
 msgid "Serving {0}"
 msgstr "Beliefert {0}"

@@ -186,6 +186,8 @@ class HYPERDRONES_API AHyperdronesSubsystem : public AModSubsystem, public IFGSa
     const FHyperdronesRoute *Find(const AFGDroneStationInfo *Home) const;
     /** Server. Checks and keeps a route; one with no stops is dropped, and the port keeps its last destination. */
     void SetRoute(FHyperdronesRoute Route);
+    /** Server. A port built over Old takes over its place in every route, and its own. */
+    void Replace(const AFGDroneStationInfo *Old, AFGDroneStationInfo *New);
 
   private:
     friend struct FHyperdronesSelfTest;
@@ -254,6 +256,7 @@ class HYPERDRONES_API UHyperdronesRouteWidget : public UFGInteractWidget
     FReply Save();
     FReply Close();
     FReply PortMenu();
+    bool WaitsForFull() const;
     AFGDroneStationInfo *Home() const;
     UPROPERTY(Transient) // its ports can be dismantled while the window is open
     FHyperdronesRoute Edited;

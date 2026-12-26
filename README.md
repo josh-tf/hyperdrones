@@ -30,6 +30,8 @@ A port stores two of its own tier's loads each way. A trip burns the same fuel a
 
 ![Hyper Drone Ports Mk.1 to Mk.6 and the Flux: 150 to 1,800 MW](docs/media/lineup-ports.png)
 
+**Upgrading a port.** Aim a Hyper port at another tier, or at a vanilla port, and build it right there. It keeps its name, belts, power, contents, drone and route, and other ports' routes still lead to it. The drone stays the tier it was: build a higher one for more speed.
+
 Ports and drones carry lights in their tier's colour, more of them on each tier. Mk.5 drones and up also have extra engines.
 
 ## Routes
@@ -43,7 +45,7 @@ A route belongs to a Hyper port and is flown by that port's drone.
 | Drop off, Pick up, Both | what the drone does at that stop. On a trip only to pick up, it leaves its home port's cargo behind |
 | Items to keep | the stop is skipped once its port holds that many, counting what drones are already bringing |
 | Next stop | **In turn** goes down the list. **Lowest stock** goes where it is most needed |
-| Wait for a load of (%) | the drone stays home until it can leave with that much of its cargo, or that much waits at a stop to pick up from |
+| Wait for a load of (%) | the drone stays home until it can leave with that much of its cargo, or that much waits at a stop to pick up from. **Full load** sets 100% and no time limit |
 | But no longer than (s) | the longest it waits for that load |
 
 - **Items to keep, left blank:** the stop is skipped while its port has no room for the load.

@@ -3,6 +3,9 @@
 // lines, ending with "SELFTEST done". On a save made after that and loaded again it checks the routes and sizes came back and that
 // drones still deliver, ending with "SELFTEST loaded" (~/scratch/hyperdrones-test/selftest.sh does both). Never ship it.
 #include "FGBuildableSubsystem.h"
+#include "FGCharacterPlayer.h"
+#include "FGConstructDisqualifier.h"
+#include "FGDismantleInterface.h"
 #include "TimerManager.h"
 
 struct FHyperdronesSelfTest
@@ -98,6 +101,77 @@ struct FHyperdronesSelfTest
         for (int32 I = 0; I < R.Stops.Num(); ++I)
             Route.Stops.Add({R.Stops[I]->GetInfo(), Keep.IsValidIndex(I) ? Keep[I] : 0});
         return Route;
+    }
+
+    /** Asset built over Old as the build gun does it: the real hologram aimed at Old's side, then the same steps in the same order. */
+    static AFGBuildable *BuildOver(AFGBuildable *Old, const FString &Asset, FString &Why)
+    {
+        UWorld *World = Old->GetWorld();
+        FActorSpawnParameters Always;
+        Always.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+        UClass *Body = LoadClass<AFGCharacterPlayer>(nullptr, TEXT("/Game/FactoryGame/Character/Player/Char_Player.Char_Player_C"));
+        const FTransform At = Old->GetActorTransform();
+        auto *By = World->SpawnActor<AFGCharacterPlayer>(Body, At.GetLocation() + FVector(0, 0, 5000), FRotator::ZeroRotator, Always);
+        AFGHologram *H = By ? AFGHologram::SpawnHologramFromRecipe(Load(TEXT("Recipe_") + Asset), By, At.GetLocation(), By) : nullptr;
+        AFGBuildable *New = nullptr;
+        if (H)
+        {
+            H->UpdateHologramPlacement(FHitResult(Old, Old->FindComponentByClass<UPrimitiveComponent>(), At.GetLocation() + FVector(0, 0, 100), FVector::ForwardVector));
+            H->ValidatePlacementAndCost(By->GetInventory());
+            TArray<TSubclassOf<UFGConstructDisqualifier>> Against;
+            H->GetConstructDisqualifiers(Against);
+            for (const TSubclassOf<UFGConstructDisqualifier> &Each : Against)
+                if (!Each->GetName().Contains(TEXT("Unaffordable")) && !Each->GetName().Contains(TEXT("Initializing"))) // the test player carries nothing, and the hologram is a frame old
+                    Why += Each->GetName() + TEXT(" ");
+            if (H->GetUpgradedActor() == Old && Why.IsEmpty())
+            {
+                IFGDismantleInterface::Execute_PreUpgrade(Old);
+                TArray<AActor *> Children;
+                New = Cast<AFGBuildable>(H->Construct(Children, FNetConstructionID()));
+                if (New)
+                {
+                    IFGDismantleInterface::Execute_Upgrade(Old, New);
+                    IFGDismantleInterface::Execute_Dismantle(Old);
+                }
+            }
+            else
+                Why += FString::Printf(TEXT("%s aims at %s"), *H->GetClass()->GetName(), *GetNameSafe(H->GetUpgradedActor()));
+            H->Destroy();
+        }
+        if (By)
+            By->Destroy();
+        return New && New->GetActorTransform().Equals(At, .1f) ? New : nullptr;
+    }
+    /** Both ends of a working route are built over in Mk.6, the drone on its way: the rig goes on with the new ports. */
+    static void Swap(AHyperdronesSubsystem *Subsystem)
+    {
+        FRig &R = Named(TEXT("built over"));
+        const auto All = [&R](const APort *Home) {
+            int32 Total = R.Drone.IsValid() ? R.Drone->GetStorageInventory()->GetNumItems(Plate) : 0;
+            for (const UFGInventoryComponent *Each : {Home->GetInputInventory(), Home->GetOutputInventory()})
+                Total += Each->GetNumItems(Plate);
+            return Total;
+        };
+        APort *Home = R.Home.Get(), *Stop = R.Stops[0].Get();
+        AFGDroneSubsystem::Get(Subsystem->GetWorld())->SetStationName(Home->GetInfo(), TEXT("Old home"));
+        AFGDroneSubsystem::Get(Subsystem->GetWorld())->SetStationName(Stop->GetInfo(), TEXT("Old stop"));
+        const int32 Before = All(Home), Aboard = R.Drone->GetStorageInventory()->GetNumItems(Plate);
+        const bool bAway = !R.Drone->GetDockedStation();
+        FString Why;
+        auto *NewStop = Cast<APort>(BuildOver(Stop, TEXT("HyperDronePortMk6"), Why));
+        auto *NewHome = NewStop ? Cast<APort>(BuildOver(Home, TEXT("HyperDronePortMk6"), Why)) : nullptr;
+        if (!NewHome || !NewHome->GetStationDrone())
+            return Check(TEXT("ports built over"), false, Why);
+        R.Home = NewHome, R.Stops[0] = NewStop, R.Drone = NewHome->GetStationDrone();
+        R.State = -1;
+        const FHyperdronesRoute *Route = Subsystem->Find(NewHome->GetInfo());
+        const FString Names = NewHome->GetInfo()->GetBuildingTag_Implementation() + TEXT(", ") + NewStop->GetInfo()->GetBuildingTag_Implementation();
+        int32 Routes = 0;
+        for (const FHyperdronesRoute &Each : Subsystem->Routes)
+            Routes += Each.Home == NewHome->GetInfo() || Each.Home == Home->GetInfo();
+        Check(TEXT("ports built over"), Route && Routes == 1 && Route->Stops.Num() == 1 && Route->Stops[0].Port == NewStop->GetInfo() && Names == TEXT("Old home, Old stop") && All(NewHome) == Before,
+              FString::Printf(TEXT("route %d, %d stops, names %s, plates %d of %d (%d aboard, away %d)"), Route != nullptr, Route ? Route->Stops.Num() : 0, *Names, All(NewHome), Before, Aboard, bAway));
+        R.Loaded = R.Got = 0, R.Leaves = 0;
     }
 
     static void Start(AHyperdronesSubsystem *Subsystem)
@@ -217,6 +291,12 @@ struct FHyperdronesSelfTest
                 Fill(Each->Home->GetInputInventory(), Plate);
                 Subsystem->SetRoute(RouteOf(*Each, {1000}));
             }
+        }
+        // Both its ports are built over on the way.
+        {
+            const FRig &Each = Rig(World, TEXT("built over"), 0, 1, {1e9});
+            Fill(Each.Home->GetInputInventory(), Plate);
+            Subsystem->SetRoute(RouteOf(Each));
         }
         // Its only stop is dismantled on the way.
         {
@@ -371,6 +451,7 @@ struct FHyperdronesSelfTest
             FRig &Load = Named(TEXT("load"));
             Check(TEXT("load held"), Load.Leaves == 0 && Load.Seen == EHyperdronesWait::Load, FString::Printf(TEXT("%d departures with 10 of 90 stacks"), Load.Leaves));
             Fill(Load.Home->GetInputInventory(), Plate);
+            Swap(Subsystem);
             APort *Stop = Named(TEXT("gone")).Stops[0].Get();
             GoneMayLoad = Subsystem->Find(Gone->GetInfo())->MayLoad;
             Rigs.RemoveAll([](const FRig &R) { return R.Name == TEXT("gone"); });
@@ -425,6 +506,8 @@ struct FHyperdronesSelfTest
                 bPass = R.Leaves > 0 && R.Loaded == 0 && R.Seen == EHyperdronesWait::Load;
             else if (R.Name == TEXT("small port"))
                 bPass = R.Got > 0 && R.LeftWith >= R.Home->GetInputInventory()->GetSizeLinear();
+            else if (R.Name == TEXT("built over")) // its own drone, on the new ports
+                bPass = R.Got > 0 && R.Leaves > 1;
             else if (R.Name == TEXT("no room"))
                 bPass = R.Visits[0] == 2 && R.Visits[1] > 2;
             else if (R.Name == TEXT("load"))
@@ -466,8 +549,8 @@ struct FHyperdronesSelfTest
             R.Visits.SetNumZeroed(R.Stops.Num());
             R.Cargo = Route.Stops[0].Cargo;
             R.bGive = R.Stops.Num() > 0 && R.Stops[0]->GetInputInventory()->GetNumItems(Wire) > 0;
-            if (R.Drone.IsValid() && DroneTiers.FindRef(R.Drone->GetClass()) != Tier) // "small port"
-                Check(R.Name, Route.MinLoad == 100, TEXT("a bigger drone than its port"));
+            if (const int32 DroneTier = R.Drone.IsValid() ? DroneTiers.FindRef(R.Drone->GetClass()) : Tier; DroneTier != Tier) // "small port" and "built over"
+                Check(R.Name, DroneTier > Tier ? Route.MinLoad == 100 : DroneTier == 0, TEXT("a drone of another tier than its port"));
             else if (R.Drone.IsValid())
                 Sizes(R, Tier);
             else

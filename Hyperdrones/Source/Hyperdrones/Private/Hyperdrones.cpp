@@ -1,6 +1,7 @@
 // Hyperdrones: the game's drone port and drone in six tiers and a Flux, and routes for the ports: many destinations for one drone,
 // stock targets and departure rules. Design: docs/design.md; the numbers behind it: research/.
 #include "Hyperdrones.h"
+#include "HyperdronesHologram.h"
 #include "HyperdronesTiers.h"
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimMontage.h"
@@ -19,6 +20,7 @@
 #include "EngineUtils.h"
 #include "FGDroneStationInfo.h"
 #include "FGDroneSubsystem.h"
+#include "FGDismantleInterface.h"
 #include "FGDroneVehicle.h"
 #include "FGInventoryComponent.h"
 #include "FGResearchTree.h"
@@ -102,6 +104,69 @@ void SetPort(UClass *Class, int32 Tier, UClass *Drone, const FText &Name, const 
     SetField<FSoftClassProperty>(Port, Owner, TEXT("mInteractWidgetSoftClass"), FSoftObjectPtr(FSoftObjectPath(UHyperdronesRouteWidget::StaticClass())));
     SetField<FTextProperty>(Port, Owner, TEXT("mDisplayName"), Name);
     SetField<FTextProperty>(Port, Owner, TEXT("mDescription"), Description);
+    if (const auto *Hologram = FindFProperty<FClassProperty>(Owner, TEXT("mHologramClass")))
+    {
+        if (const UObject *Was = Hologram->GetObjectPropertyValue_InContainer(Port); Was == AFGFactoryHologram::StaticClass() || Was == AHyperdronesPortHologram::StaticClass())
+            Hologram->SetObjectPropertyValue_InContainer(Port, AHyperdronesPortHologram::StaticClass());
+        else
+            UE_LOG(LogHyperdrones, Warning, TEXT("The port has the hologram %s: it can't be built over other tiers"), *GetNameSafe(Was));
+    }
+}
+
+/** As much of From as Into has room for. */
+void MoveAll(UFGInventoryComponent *From, UFGInventoryComponent *Into)
+{
+    FInventoryStack Stack;
+    for (int32 Index = 0; From && Into && Index < From->GetSizeLinear(); ++Index)
+        if (From->GetStackFromIndex(Index, Stack) && Stack.HasItems())
+            if (const int32 Moved = Into->AddStack(Stack, true); Moved > 0)
+                From->RemoveFromIndex(Index, Moved);
+}
+
+/** Server: a port built over Old, just before Old is dismantled. The game has moved its belts and power lines. What finds no room stays
+ * in Old and comes back with its refund. */
+void TakeOver(AFGBuildableDroneStation *Old, AFGBuildableDroneStation *New)
+{
+    UWorld *World = New->GetWorld();
+    AFGDroneSubsystem *Drones = AFGDroneSubsystem::Get(World);
+    New->EnsureInfoCreated();
+    AFGDroneStationInfo *Was = Old->GetInfo(), *Is = New->GetInfo();
+    if (!Was || !Is || !Drones)
+        return;
+    MoveAll(Old->GetInputInventory(), New->GetInputInventory());
+    MoveAll(Old->GetOutputInventory(), New->GetOutputInventory());
+    MoveAll(Old->GetFuelInventory(), New->GetFuelInventory());
+    // Its drone may be anywhere, with a trip planned from the old port: a new one of the same kind starts afresh on the new pad.
+    if (AFGDroneVehicle *Drone = Old->GetStationDrone())
+    {
+        const FTransform Pad(New->GetActorRotation(), New->GetDroneDockingLocation());
+        auto *Next = World->SpawnActorDeferred<AFGDroneVehicle>(Drone->GetClass(), Pad, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+        Next->FinishSpawning(Pad);
+        Next->SetCustomizationData_Native(Drone->GetCustomizationData_Native());
+        // Cargo it was bringing home has arrived; what it was taking out goes back to where it came from.
+        const bool bBringing = Drone->GetCurrentDestinationStation() == Old || (Drone->GetDockedStation() == Old && Old->GetItemTransferringStage() == EItemTransferringStage::ITS_UNLOAD);
+        MoveAll(Drone->GetStorageInventory(), bBringing ? New->GetOutputInventory() : New->GetInputInventory());
+        MoveAll(Drone->GetStorageInventory(), Next->GetStorageInventory());
+        IFGDismantleInterface::Execute_Dismantle(Drone);
+        New->SetStationDrone(Next);
+        if (Next->GetHomeStation() != New)
+            Next->SetHomeStation(New);
+    }
+    AFGDroneStationInfo *Paired = Was->GetPairedStation();
+    if (Paired)
+        Was->PairStation(nullptr);
+    for (AFGDroneStationInfo *Each : TArray<AFGDroneStationInfo *>(Drones->GetAllStations()))
+        if (IsValid(Each) && Each != Was && Each->GetPairedStation() == Was)
+            Each->PairStation(Is);
+    if (AHyperdronesSubsystem *Subsystem = HyperdronesStore(New))
+    {
+        Subsystem->Replace(Was, Is);
+        if (Subsystem->Find(Is)) // its route picks the next stop
+            Paired = nullptr;
+    }
+    if (Paired)
+        Is->PairStation(Paired);
+    Drones->SetStationName(Is, Was->GetBuildingTag_Implementation());
 }
 
 void SetDrone(UClass *Class, int32 Tier, const FText &Name, const FText &Description)
@@ -449,6 +514,50 @@ void AHyperdronesSubsystem::BeginPlay()
     if (HasAuthority())
         FHyperdronesSelfTest::Start(this);
 #endif
+}
+
+AFGBuildableDroneStation *AHyperdronesPortHologram::TargetOf(const FHitResult &Hit) const
+{
+    auto *Port = Cast<AFGBuildableDroneStation>(Hit.GetActor());
+    return IsValid(Port) && Port->GetClass() != mBuildClass ? Port : nullptr;
+}
+void AHyperdronesPortHologram::GetLifetimeReplicatedProps(TArray<FLifetimeProperty> &OutLifetimeProps) const
+{
+    Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+    DOREPLIFETIME(AHyperdronesPortHologram, mUpgradeTarget);
+}
+bool AHyperdronesPortHologram::IsValidHitResult(const FHitResult &Hit) const { return TargetOf(Hit) || Super::IsValidHitResult(Hit); }
+bool AHyperdronesPortHologram::TryUpgrade(const FHitResult &Hit)
+{
+    mUpgradeTarget = TargetOf(Hit);
+    if (mUpgradeTarget)
+        SetActorTransform(mUpgradeTarget->GetActorTransform());
+    return mUpgradeTarget != nullptr;
+}
+AActor *AHyperdronesPortHologram::Construct(TArray<AActor *> &OutChildren, FNetConstructionID ConstructionID)
+{
+    AActor *Built = Super::Construct(OutChildren, ConstructionID);
+    if (auto *Port = Cast<AFGBuildableDroneStation>(Built); Port && Port->HasAuthority() && IsValid(mUpgradeTarget))
+        TakeOver(mUpgradeTarget, Port);
+    return Built;
+}
+
+void AHyperdronesSubsystem::Replace(const AFGDroneStationInfo *Old, AFGDroneStationInfo *New)
+{
+    for (FHyperdronesRoute &Route : Routes)
+    {
+        for (FHyperdronesStop &Stop : Route.Stops)
+            if (Stop.Port == Old)
+                Stop.Port = New;
+        if (Route.Last == Old)
+            Route.Last = New;
+        if (Route.Home != Old)
+            continue;
+        Route.Home = New;
+        Route.bChosen = false;
+        Route.HeldSince = -1.;
+        SetLoading(Route);
+    }
 }
 
 const FHyperdronesRoute *AHyperdronesSubsystem::Find(const AFGDroneStationInfo *Home) const
