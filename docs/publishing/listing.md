@@ -96,4 +96,15 @@ Use the same mod version on the server and every client. Beta: keep a backup of 
 
 The mod follows your game's language: English and 12 more, AI-translated. [Fixes are welcome](https://github.com/josh-tf/hyperdrones#help-translate).
 
+## See also
+
+- **[Hyperbelt](https://ficsit.app/mod/Hyperbelt)**: six tiers of belt and lift plus the Flux, up to 240,000 items a minute.
+- **[Hyperpipes](https://ficsit.app/mod/Hyperpipes)**: six tiers of pipe plus the Flux, up to 60,000 m³ of fluid a minute.
+- **[Hypermachines](https://ficsit.app/mod/Hypermachines)**: every production machine, extractor and generator in six tiers plus the Flux, up to 240,000 items a minute.
+- **[Hyperdepot](https://ficsit.app/mod/Hyperdepot)**: more out of the Dimensional Depot, with belts in and out of it, one-key upload and restock.
+- **[Hypermonitors](https://github.com/josh-tf/hypermonitors)**: monitors for belts, pipes, machines, power and drone ports, and screens that list them all. From 0.2.0 one on a Hyper Drone Port shows where its drone is and what it moves.
+- **[Teleport Logistics](https://ficsit.app/mod/TeleportLogistics)**: send items and fluids between distant factories, and travel between your outposts.
+- **[Hypertweaks](https://ficsit.app/mod/Hypertweaks)**: 27 quality of life settings, all off until you change one.
+- **[Hyperspawner](https://ficsit.app/mod/Hyperspawner)**: item and fluid spawners and sinks, for testing.
+
 [Source](https://github.com/josh-tf/hyperdrones) · [Report a problem](https://github.com/josh-tf/hyperdrones/issues)
