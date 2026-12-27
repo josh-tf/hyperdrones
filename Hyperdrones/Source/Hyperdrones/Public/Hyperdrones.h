@@ -15,6 +15,7 @@
 #include "UI/FGInteractWidget.h"
 #include "Unlocks/FGUnlockRecipe.h"
 #include <atomic>
+#include "Settings/FGUserSettingCategory.h"
 #include "Hyperdrones.generated.h"
 
 class AFGBuildableDroneStation;
@@ -22,6 +23,15 @@ class AFGDroneStationInfo;
 class AFGDroneVehicle;
 
 DECLARE_LOG_CATEGORY_EXTERN(LogHyperdrones, Log, All);
+
+/** Heading of the per-save settings (pause menu > Mod Savegame Settings). */
+UCLASS()
+class HYPERDRONES_API UHyperdronesSettingsCategory : public UFGUserSettingCategory
+{
+    GENERATED_BODY()
+  public:
+    UHyperdronesSettingsCategory() { mDisplayName = NSLOCTEXT("Hyperdrones", "SettingsCategory", "Hyperdrones"); }
+};
 
 /** Build menu entries, recipes and researches: one Blueprint child per tier (scripts/make-assets.py), filled in at startup. */
 UCLASS(Blueprintable)

@@ -71,6 +71,8 @@ A route belongs to a Hyper port and is flown by that port's drone.
 
 A drone costs half its port's parts, rounded up. Each research unlocks that tier's port and drone, and leads to the next.
 
+**Costs too high for where you are?** Each save can switch to **Early game** or **Free** costs with **Research and build costs**, in pause menu > Mod Savegame Settings.
+
 ## Settings
 
 Pause menu > **Mods** > **Hyperdrones**. It is your own game's preference and changes nothing for other players.

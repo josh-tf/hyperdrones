@@ -21,6 +21,31 @@ msgid "Hyperdrones"
 msgstr "Hyperdrones"
 
 #: Hyperdrones.cpp
+msgctxt "Hyperdrones,CostsEarly"
+msgid "Early game"
+msgstr "游戏前期"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,CostsFree"
+msgid "Free"
+msgstr "免费"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,CostsName"
+msgid "Research and build costs"
+msgstr "研究和建造成本"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,CostsStandard"
+msgid "Standard"
+msgstr "标准"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,CostsTip"
+msgid "What this mod's research and buildings cost in this save. Applies straight away.\n\nStandard: the normal costs.\n\nEarly game: parts you can make much sooner.\n\nFree: no parts needed. Research is still done in order.\n\nDismantling gives back what a building costs at the time, not what you paid."
+msgstr "此存档中本模组的研究和建筑所需的成本。立即生效。\n\n标准：正常成本。\n\n游戏前期：可以更早制造的零件。\n\n免费：不需要零件。研究仍需按顺序进行。\n\n拆除时返还的是建筑当时的成本，而不是你支付的成本。"
+
+#: Hyperdrones.cpp
 msgctxt "Hyperdrones,Drone"
 msgid "Hyperdrone Mk.{0}"
 msgstr "Hyperdrone Mk.{0}"
@@ -92,6 +117,11 @@ msgstr "更快、载货更多的无人机，以及能将其派往多个地点的
 
 #: Hyperdrones.cpp
 msgctxt "Hyperdrones,Section"
+msgid "Hyperdrones"
+msgstr "Hyperdrones"
+
+#: Hyperdrones.h
+msgctxt "Hyperdrones,SettingsCategory"
 msgid "Hyperdrones"
 msgstr "Hyperdrones"
 

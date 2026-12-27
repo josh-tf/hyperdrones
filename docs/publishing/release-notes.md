@@ -1,18 +1,22 @@
-# Hyperdrones 0.1.1
+# Hyperdrones 0.2.0
 
-A Full load button, and ports you can upgrade in place. Beta: keep a backup of your saves.
+Choose what the mod costs in each save: Standard, Early game or Free. Beta: keep a backup of your saves.
 
 ## New
 
-- **Full load:** a button in the route window. The drone waits at home until its hold is full, or until a full load waits at a stop to pick up from.
-- **Build over:** aim a Hyper port at another tier, or at a vanilla port, and click. It keeps its name, belts, power, contents, drone and route, and other ports' routes still lead to it.
+- **Research and build costs:** a setting under pause menu > **Mod Savegame Settings**. It applies straight away, to every player.
+- **Standard:** the same costs as before. This is the default.
+- **Early game:** parts you can make much sooner. For example, a Mk.1 port costs 20 Modular Frame, 20 Motor and 100 Steel Beam, and a drone half that. [All the Early game costs](https://github.com/josh-tf/hyperdrones#readme).
+- **Free:** no parts needed. Research is still done in order.
 
-The drone stays the tier it was: build a higher one for more speed.
+Dismantling gives back what a building costs at the time, not what you paid. ContentLib patches apply on Standard.
 
-The text is in English and 12 more languages. The translations are AI-made, so some lines may sound wrong. Fixes are welcome: see [Help translate](https://github.com/josh-tf/hyperdrones#help-translate).
+## Fixed
+
+- **Recipe and research changes from other mods:** Hyperdrones set its own costs after ContentLib had applied its patches, so yours were overwritten. They now stay.
 
 ## Install
 
-Download the zip for your platform (`Hyperdrones-0.1.1-Windows.zip`, `-WindowsServer.zip` or `-LinuxServer.zip`) and extract it into `FactoryGame/Mods/Hyperdrones`. `Hyperdrones-0.1.1.zip` holds all three, for mod managers. It isn't on ficsit.app yet.
+Download the zip for your platform (`Hyperdrones-0.2.0-Windows.zip`, `-WindowsServer.zip` or `-LinuxServer.zip`) and extract it into `FactoryGame/Mods/Hyperdrones`. `Hyperdrones-0.2.0.zip` holds all three, for mod managers. It isn't on ficsit.app yet.
 
 Built for Satisfactory 1.2.6 with SML 3.12.1. Use the same mod version on the server and every client.

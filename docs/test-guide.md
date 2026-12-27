@@ -1,4 +1,4 @@
-# Testing 0.1.1 in the game
+# Testing 0.2.0 in the game
 
 About 15 minutes. The server checks cover sizes, speeds, routing, cargo and saving. This is for what they can't see. Use a copy of a save.
 
@@ -10,3 +10,4 @@ About 15 minutes. The server checks cover sizes, speeds, routing, cargo and savi
 6. **Wait.** Click **Full load**: the load reads 100 and the time limit is blank. Save. The window says it is waiting, and the drone leaves once the load is there.
 7. **Two players.** The other player sees the lights, and a route one of you saves shows for both. With a route window open, have the other player dismantle a listed port, then search and save: nothing breaks.
 8. **Setting.** **Show in the Hyper build menu tab** on moves everything to the Hyper tab, off moves it back.
+9. **Costs.** Pause menu > **Mod Savegame Settings** > **Research and build costs**: Early game and Free change the build menu and the MAM straight away, Standard brings the old costs back, and the choice is still there after a reload.

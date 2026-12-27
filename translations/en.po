@@ -21,6 +21,31 @@ msgid "Hyperdrones"
 msgstr "Hyperdrones"
 
 #: Hyperdrones.cpp
+msgctxt "Hyperdrones,CostsEarly"
+msgid "Early game"
+msgstr "Early game"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,CostsFree"
+msgid "Free"
+msgstr "Free"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,CostsName"
+msgid "Research and build costs"
+msgstr "Research and build costs"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,CostsStandard"
+msgid "Standard"
+msgstr "Standard"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,CostsTip"
+msgid "What this mod's research and buildings cost in this save. Applies straight away.\n\nStandard: the normal costs.\n\nEarly game: parts you can make much sooner.\n\nFree: no parts needed. Research is still done in order.\n\nDismantling gives back what a building costs at the time, not what you paid."
+msgstr "What this mod's research and buildings cost in this save. Applies straight away.\n\nStandard: the normal costs.\n\nEarly game: parts you can make much sooner.\n\nFree: no parts needed. Research is still done in order.\n\nDismantling gives back what a building costs at the time, not what you paid."
+
+#: Hyperdrones.cpp
 msgctxt "Hyperdrones,Drone"
 msgid "Hyperdrone Mk.{0}"
 msgstr "Hyperdrone Mk.{0}"
@@ -92,6 +117,11 @@ msgstr "Faster drones that carry more, and ports that send them to many places."
 
 #: Hyperdrones.cpp
 msgctxt "Hyperdrones,Section"
+msgid "Hyperdrones"
+msgstr "Hyperdrones"
+
+#: Hyperdrones.h
+msgctxt "Hyperdrones,SettingsCategory"
 msgid "Hyperdrones"
 msgstr "Hyperdrones"
 

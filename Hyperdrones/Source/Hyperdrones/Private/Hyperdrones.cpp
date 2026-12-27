@@ -3,6 +3,7 @@
 #include "Hyperdrones.h"
 #include "HyperdronesHologram.h"
 #include "HyperdronesTiers.h"
+#include "HyperCosts.h"
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimMontage.h"
 #include "Brushes/SlateImageBrush.h"
@@ -193,6 +194,7 @@ void SetDrone(UClass *Class, int32 Tier, const FText &Name, const FText &Descrip
     }
 }
 
+const TCHAR *const CostsKey = TEXT("Hyperdrones.Costs"); // session setting: HyperCosts.h
 void SetUp()
 {
     // Unlocked in step with the other Hyper mods' tiers. ponytail: amounts are a first pass; balance once played.
@@ -213,6 +215,25 @@ void SetUp()
         Items({{TEXT("ModularFrameFused"), 25}, {TEXT("DarkMatter"), 50}, {TEXT("PressureConversionCube"), 10}, {TEXT("TemporalProcessor"), 5}}),
         Items({{TEXT("ModularFrameFused"), 50}, {TEXT("DarkMatter"), 100}, {TEXT("SingularityCell"), 10}, {TEXT("TemporalProcessor"), 10}, {TEXT("QuantumOscillator"), 10}}),
         Items({{TEXT("ModularFrameFused"), 50}, {TEXT("DarkMatter"), 200}, {TEXT("SingularityCell"), 20}, {TEXT("TemporalProcessor"), 20}, {TEXT("QuantumOscillator"), 20}}),
+    };
+    // The Early game choice of the costs setting (HyperCosts.h): no part from past Alclad.
+    const TArray<FItemAmount> EarlyResearch[HyperdronesTiers] = {
+        Items({{TEXT("ModularFrame"), 50}, {TEXT("Motor"), 50}, {TEXT("SteelPlate"), 200}}),
+        Items({{TEXT("ModularFrame"), 100}, {TEXT("Motor"), 100}, {TEXT("SteelPlateReinforced"), 100}}),
+        Items({{TEXT("ModularFrameHeavy"), 25}, {TEXT("Motor"), 100}, {TEXT("SteelPlateReinforced"), 200}}),
+        Items({{TEXT("ModularFrameHeavy"), 50}, {TEXT("Computer"), 50}, {TEXT("Plastic"), 200}}),
+        Items({{TEXT("ModularFrameHeavy"), 50}, {TEXT("Computer"), 100}, {TEXT("AluminumPlate"), 200}}),
+        Items({{TEXT("ModularFrameHeavy"), 100}, {TEXT("Computer"), 100}, {TEXT("AluminumPlate"), 300}}),
+        Items({{TEXT("ModularFrameHeavy"), 100}, {TEXT("Computer"), 200}, {TEXT("AluminumPlate"), 300}, {TEXT("AluminumCasing"), 300}}),
+    };
+    const TArray<FItemAmount> EarlyPort[HyperdronesTiers] = {
+        Items({{TEXT("ModularFrame"), 20}, {TEXT("Motor"), 20}, {TEXT("SteelPlate"), 100}}),
+        Items({{TEXT("ModularFrame"), 30}, {TEXT("Motor"), 30}, {TEXT("SteelPlateReinforced"), 60}}),
+        Items({{TEXT("ModularFrameHeavy"), 10}, {TEXT("Motor"), 40}, {TEXT("SteelPlateReinforced"), 100}}),
+        Items({{TEXT("ModularFrameHeavy"), 20}, {TEXT("Computer"), 20}, {TEXT("Plastic"), 100}}),
+        Items({{TEXT("ModularFrameHeavy"), 30}, {TEXT("Computer"), 40}, {TEXT("AluminumPlate"), 100}}),
+        Items({{TEXT("ModularFrameHeavy"), 40}, {TEXT("Computer"), 60}, {TEXT("AluminumPlate"), 200}}),
+        Items({{TEXT("ModularFrameHeavy"), 60}, {TEXT("Computer"), 80}, {TEXT("AluminumPlate"), 200}, {TEXT("AluminumCasing"), 200}}),
     };
     const AFGDroneVehicle *Game = nullptr;
     if (const UClass *GameDrone = Vanilla(TEXT("BP_DroneTransport")))
@@ -246,9 +267,13 @@ void SetUp()
                                               FText::AsNumber(FMath::RoundToInt((Game->GetDockingSequenceDuration() + Game->GetTakeoffSequenceDuration()) / Row.Docking)));
         SetPort(Port, Tier, Drone, PortName, PortInfo);
         SetDrone(Drone, Tier, DroneName, DroneInfo);
-        TArray<FItemAmount> DroneCost = PortCost[Tier]; // half a port's parts
-        for (FItemAmount &Cost : DroneCost)
-            Cost.Amount = FMath::DivideAndRoundUp(Cost.Amount, 2);
+        TArray<FItemAmount> DroneCost = PortCost[Tier], EarlyDrone = EarlyPort[Tier]; // half a port's parts
+        for (TArray<FItemAmount> *List : {&DroneCost, &EarlyDrone})
+            for (FItemAmount &Cost : *List)
+                Cost.Amount = FMath::DivideAndRoundUp(Cost.Amount, 2);
+        HyperCosts::Add(PortRecipe, EarlyPort[Tier]);
+        HyperCosts::Add(DroneRecipe, EarlyDrone);
+        HyperCosts::Add(Node, EarlyResearch[Tier]);
         PortDesc->GetDefaultObject<UHyperdronesPortDescriptor>()->Setup(Port, PortName, PortInfo, .01f * (Tier + 1));
         DroneDesc->GetDefaultObject<UHyperdronesDroneDescriptor>()->Setup(Drone, DroneName, DroneInfo, .01f * (Tier + 1));
         PortRecipe->GetDefaultObject<UHyperdronesRecipe>()->Setup(PortDesc, PortCost[Tier]);
@@ -841,9 +866,20 @@ UHyperdronesGameInstanceModule::UHyperdronesGameInstanceModule()
 
 void UHyperdronesGameInstanceModule::DispatchLifecycleEvent(ELifecyclePhase Phase)
 {
-    Super::DispatchLifecycleEvent(Phase);
-    if (Phase == ELifecyclePhase::INITIALIZATION)
+    if (Phase == ELifecyclePhase::CONSTRUCTION)
+    {
+        // Costs go on in this first phase, before ContentLib's recipe and schematic patches (its Blueprint module applies them in
+        // this same phase, and SML runs C++ modules first). Any later and ours would overwrite them.
         SetUp();
+    }
+    if (Phase == ELifecyclePhase::INITIALIZATION)
+        SessionSettings.Add(HyperCosts::Create(this, CostsKey, UHyperdronesSettingsCategory::StaticClass(), 0.f,
+            NSLOCTEXT("Hyperdrones", "CostsName", "Research and build costs"),
+            NSLOCTEXT("Hyperdrones", "CostsTip", "What this mod's research and buildings cost in this save. Applies straight away.\n\nStandard: the normal costs.\n\nEarly game: "
+                                "parts you can make much sooner.\n\nFree: no parts needed. Research is still done in order.\n\nDismantling gives "
+                                "back what a building costs at the time, not what you paid."),
+            {NSLOCTEXT("Hyperdrones", "CostsStandard", "Standard"), NSLOCTEXT("Hyperdrones", "CostsEarly", "Early game"), NSLOCTEXT("Hyperdrones", "CostsFree", "Free")}));
+    Super::DispatchLifecycleEvent(Phase);
     if (Phase != ELifecyclePhase::POST_INITIALIZATION)
         return;
     // Every mod's tab class exists by now, so HyperTab() picks the same one in all of them.

@@ -190,6 +190,7 @@ struct FHyperdronesSelfTest
     static void Build(AHyperdronesSubsystem *Subsystem)
     {
         UWorld *World = Subsystem->GetWorld();
+        HyperCosts::Test(World, CostsKey, 3 * HyperdronesTiers, [](bool bPass, const FString &What) { Check(TEXT("costs setting"), bPass, What); });
         Rigs.Reset();
         Rigs.Reserve(32);
         for (int32 Tier = 0; Tier < HyperdronesTiers; ++Tier)

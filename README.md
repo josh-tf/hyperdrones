@@ -68,6 +68,24 @@ A route belongs to a Hyper port and is flown by that port's drone.
 
 A drone costs half its port's parts, rounded up. Each research unlocks that tier's port and drone, and leads to the next.
 
+**Costs.** The save has one more setting, **Research and build costs**, under pause menu > **Mod Savegame Settings**. It applies straight away, to every player:
+
+- **Standard:** the costs above. Changes other mods make to them, such as ContentLib patches, are kept.
+- **Early game:** parts you can make much sooner, in the table below.
+- **Free:** no parts needed. Research is still done in order.
+
+| Early game | Research (MAM) | Port (a drone costs half) |
+| --- | --- | --- |
+| Mk.1 | 50 Modular Frame, 50 Motor, 200 Steel Beam | 20 Modular Frame, 20 Motor, 100 Steel Beam |
+| Mk.2 | 100 Modular Frame, 100 Motor, 100 Encased Industrial Beam | 30 Modular Frame, 30 Motor, 60 Encased Industrial Beam |
+| Mk.3 | 25 Heavy Modular Frame, 100 Motor, 200 Encased Industrial Beam | 10 Heavy Modular Frame, 40 Motor, 100 Encased Industrial Beam |
+| Mk.4 | 50 Heavy Modular Frame, 50 Computer, 200 Plastic | 20 Heavy Modular Frame, 20 Computer, 100 Plastic |
+| Mk.5 | 50 Heavy Modular Frame, 100 Computer, 200 Alclad Aluminum Sheet | 30 Heavy Modular Frame, 40 Computer, 100 Alclad Aluminum Sheet |
+| Mk.6 | 100 Heavy Modular Frame, 100 Computer, 300 Alclad Aluminum Sheet | 40 Heavy Modular Frame, 60 Computer, 200 Alclad Aluminum Sheet |
+| Flux | 100 Heavy Modular Frame, 200 Computer, 300 Alclad Aluminum Sheet, 300 Aluminum Casing | 60 Heavy Modular Frame, 80 Computer, 200 Alclad Aluminum Sheet, 200 Aluminum Casing |
+
+Dismantling gives back what a building costs at the time, not what you paid.
+
 ## Settings
 
 Pause menu > **Mods** > **Hyperdrones**. It is your own game's preference and changes nothing for other players.
