@@ -1,15 +1,13 @@
-# Hyperdrones 0.3.0
+Drone ports and drones have their own sections in the build menu. Beta: keep a backup of your saves.
 
-Set how much power the drone ports draw. Beta: keep a backup of your saves.
+## Changed
 
-## New
+- **Hyper Drone Ports** and **Hyperdrones:** two sections, right after the game's **Vehicles**, in place of 14 entries mixed in with the truck and drone stations.
 
-- **Power use (%):** a setting under pause menu > **Mod Savegame Settings**, from 0 to 200% of the ports' normal power. It is kept in the save, applies straight away and is the same for every player. At 0% the ports draw next to nothing, but still need a power line.
-
-It starts at 100%, the same power as before.
+The Hyper tab is the option under pause menu > **Mods** > **Hyperdrones** > **Show in the Hyper build menu tab**, off by default. Its new order needs this round's versions of the other Hyper mods too: with older ones, some sections are out of place until you update them.
 
 ## Install
 
-Download the zip for your platform (`Hyperdrones-0.3.0-Windows.zip`, `-WindowsServer.zip` or `-LinuxServer.zip`) and extract it into `FactoryGame/Mods/Hyperdrones`. `Hyperdrones-0.3.0.zip` holds all three, for mod managers. It isn't on ficsit.app yet.
+This version isn't on ficsit.app yet. To get it now, download the zip for your platform (`Hyperdrones-0.4.0-Windows.zip`, `-WindowsServer.zip` or `-LinuxServer.zip`) and extract it into `FactoryGame/Mods/Hyperdrones`. `Hyperdrones-0.4.0.zip` holds all three, for mod managers.
 
 Built for Satisfactory 1.2.6 with SML 3.12.1. Use the same mod version on the server and every client.
