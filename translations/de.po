@@ -91,6 +91,16 @@ msgid "Stores {0} stacks each way, two loads of a drone of its tier. Give its dr
 msgstr "Lagert {0} Stapel je Richtung, zwei Ladungen einer Drohne derselben Stufe. Gib der Drohne eine Route zu beliebig vielen Landeplätzen, auch zu normalen: der Reihe nach oder dorthin, wo der Bestand am niedrigsten ist, mit Zielbeständen und einer Ladung, auf die sie wartet."
 
 #: Hyperdrones.cpp
+msgctxt "Hyperdrones,PowerName"
+msgid "Power use (%)"
+msgstr "Stromverbrauch (%)"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,PowerTip"
+msgid "How much power this mod's drone ports draw in this save, against their normal figures. Applies straight away, to every player.\n\nAt 0% they draw next to nothing, but still need a power line."
+msgstr "Wie viel Strom die Drohnen-Landeplätze dieses Mods in diesem Spielstand verbrauchen, gemessen an ihren normalen Werten. Gilt sofort und für alle Spieler.\n\nBei 0 % verbrauchen sie so gut wie nichts, brauchen aber trotzdem eine Stromleitung."
+
+#: Hyperdrones.cpp
 msgctxt "Hyperdrones,Research"
 msgid "Hyperdrones Mk.{0}"
 msgstr "Hyperdrones Mk.{0}"

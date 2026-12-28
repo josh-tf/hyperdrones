@@ -91,6 +91,16 @@ msgid "Stores {0} stacks each way, two loads of a drone of its tier. Give its dr
 msgstr "Вмещает стеков в каждую сторону: {0}, то есть два груза дрона того же уровня. Задайте дрону маршрут в любое число портов, включая обычные: по очереди или туда, где запас меньше всего, с целевыми запасами и загрузкой, которую нужно дождаться."
 
 #: Hyperdrones.cpp
+msgctxt "Hyperdrones,PowerName"
+msgid "Power use (%)"
+msgstr "Потребление энергии (%)"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,PowerTip"
+msgid "How much power this mod's drone ports draw in this save, against their normal figures. Applies straight away, to every player.\n\nAt 0% they draw next to nothing, but still need a power line."
+msgstr "Сколько энергии потребляют порты дронов этого мода в этом сохранении относительно обычных значений. Действует сразу и для всех игроков.\n\nПри 0% они почти ничего не потребляют, но линия электропередачи всё равно нужна."
+
+#: Hyperdrones.cpp
 msgctxt "Hyperdrones,Research"
 msgid "Hyperdrones Mk.{0}"
 msgstr "Hyperdrones Mk.{0}"

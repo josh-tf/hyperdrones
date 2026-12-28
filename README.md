@@ -68,7 +68,7 @@ A route belongs to a Hyper port and is flown by that port's drone.
 
 A drone costs half its port's parts, rounded up. Each research unlocks that tier's port and drone, and leads to the next.
 
-**Costs.** The save has one more setting, **Research and build costs**, under pause menu > **Mod Savegame Settings**. It applies straight away, to every player:
+**Costs.** Each save has a **Research and build costs** setting, under pause menu > **Mod Savegame Settings**. It applies straight away, to every player:
 
 - **Standard:** the costs above. Changes other mods make to them, such as ContentLib patches, are kept.
 - **Early game:** parts you can make much sooner, in the table below.
@@ -85,6 +85,8 @@ A drone costs half its port's parts, rounded up. Each research unlocks that tier
 | Flux | 100 Heavy Modular Frame, 200 Computer, 300 Alclad Aluminum Sheet, 300 Aluminum Casing | 60 Heavy Modular Frame, 80 Computer, 200 Alclad Aluminum Sheet, 200 Aluminum Casing |
 
 Dismantling gives back what a building costs at the time, not what you paid.
+
+**Power use.** In the same place, **Power use (%)** sets how much power the drone ports draw, from 0 to 200% of the figures above. It is 100% unless you change it, and also applies straight away, to every player. At 0% they draw next to nothing, but still need a power line.
 
 ## Settings
 
