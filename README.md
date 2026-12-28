@@ -2,7 +2,7 @@
 
 ![Hyperdrones](docs/media/banner.png)
 
-An unofficial [Satisfactory](https://www.satisfactorygame.com/) mod with faster drones, bigger loads and routes with many stops. Drone ports and drones in six tiers plus the Flux. They carry up to 20 times as much, fly up to 16 times as fast, and one drone can serve up to 32 ports: in turn, or wherever stock is lowest.
+An unofficial [Satisfactory](https://www.satisfactorygame.com/) mod: faster drones with larger loads and advanced multi-stop routes. Drone ports and drones come in six tiers plus the Flux. They carry up to 20 times as much, fly up to 16 times as fast, and one drone can serve up to 32 ports: in turn, or wherever stock is lowest.
 
 Built for Satisfactory 1.2.6 (CL520140) with SML 3.12.1. Windows client, plus Windows and Linux dedicated servers. In beta.
 
@@ -112,6 +112,8 @@ Use the same mod version on host and clients, and keep a backup of saves you tes
 Hyperdrones follows your game's language: English and 12 more. They are machine translations, so corrections are welcome. See [translations](translations/README.md).
 
 ## See also
+
+Hyperdrones is part of **[the Hyper series](https://github.com/josh-tf/hyper-series)**. That page shows all the mods and how they work together.
 
 - **[Hyperbelt](https://ficsit.app/mod/Hyperbelt)** ([GitHub](https://github.com/josh-tf/hyperbelt)): six tiers of belt and lift plus the Flux, up to 240,000 items a minute.
 - **[Hyperpipes](https://ficsit.app/mod/Hyperpipes)** ([GitHub](https://github.com/josh-tf/hyperpipes)): six tiers of pipe plus the Flux, up to 60,000 m³ of fluid a minute.
