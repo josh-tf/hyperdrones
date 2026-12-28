@@ -2,11 +2,11 @@
 // scripts/render-looks.py's "clear" renders, trimmed into docs/media/render-<machine><tier>.png.
 // Run: node scripts/make-banner.mjs   (see brand.mjs for what it needs, and OpenSans Bold, the game's own font, for the route window: FONT)
 import {readFileSync} from 'node:fs';
-import {banner, draw, lineup, logo, plain} from './brand.mjs';
+import {banner, draw, lineup, logo, page} from './brand.mjs';
 const FONT = process.env.FONT ?? new URL('../../teleportlogistics/assets/vendor/OpenSans/OpenSans-Bold.ttf', import.meta.url).pathname;
 const render = n => `docs/media/render-Hyper${n}.png`, ink = '#064E78';
 const TIER = ['Mk1', 'Mk2', 'Mk3', 'Mk4', 'Mk5', 'Mk6', 'Flux'];
-const tiers = (machine, kind, notes, picture) => lineup(ink, notes.map((note, t) => [render(machine + TIER[t]), TIER[t].replace('Mk', 'Mk.'), note, {kind}]), {cell: 195, picture});
+const tiers = (machine, kind, notes, picture) => lineup(ink, notes.map((note, t) => [render(machine + TIER[t]), TIER[t].replace('Mk', 'Mk.'), note, {kind}]), {columns: 4, picture});
 // The route window as HyperdronesWidget.cpp lays it out (980 wide). Font sizes there x 1.2 are pixels here.
 const line = (size, colour, text, more = '') => `<div style="font:700 ${size * 1.2}px/1.36 Plate;color:${colour};white-space:nowrap;${more}">${text}</div>`;
 const button = (text, on = false, more = '') => `<div style="background:${on ? '#aa601a' : '#414141'};padding:5px 10px;text-align:center;${more}">${line(14, '#e8e8e8', text)}</div>`;
@@ -29,7 +29,7 @@ await draw({
   'banner.png': banner({name: 'Hyperdrones', tagline: 'Faster drones with advanced multi-stop routes', floor: '#9FDBF2', ink,
     models: [[render('DronePortMk4'), 46, 0, 104, 'flat'], [render('DroneMk5'), 112, 74, 92, 'air'], [render('DroneFlux'), 0, 58, 104, 'air']]}),
   'logo.png': logo([[render('DronePortMk4'), 10, 0, 84, 'flat'], [render('DroneFlux'), 0, 56, 104, 'air']]),
-  'lineup-drones.png': [860, 390, tiers('Drone', 'air', ['18 stacks, 1.5× the speed', '27 stacks, 2×', '36 stacks, 3×', '54 stacks, 4×', '72 stacks, 6×', '90 stacks, 8×', '180 stacks, 16×'], 110)],
-  'lineup-ports.png': [860, 480, tiers('DronePort', 'flat', [150, 200, 300, 450, 650, 900, '1,800'].map(power => `${power} MW`), 160)],
-  'route.png': [1040, 620, plain(`<div style="display:flex;align-items:center;justify-content:center;height:100%">${ROUTE}</div>`)],
+  'lineup-drones.png': tiers('Drone', 'air', ['18 stacks, 1.5× the speed', '27 stacks, 2×', '36 stacks, 3×', '54 stacks, 4×', '72 stacks, 6×', '90 stacks, 8×', '180 stacks, 16×'], 110),
+  'lineup-ports.png': tiers('DronePort', 'flat', [150, 200, 300, 450, 650, 900, '1,800'].map(power => `${power} MW`), 160),
+  'route.png': page(`<div style="zoom:${804 / 980}">${ROUTE}</div>`),
 }, `@font-face{font-family:Plate;src:url(data:font/ttf;base64,${readFileSync(FONT, 'base64')});font-weight:700}`);
