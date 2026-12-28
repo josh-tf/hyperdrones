@@ -91,6 +91,16 @@ msgid "Stores {0} stacks each way, two loads of a drone of its tier. Give its dr
 msgstr "进出货各可存放{0}组，相当于同级无人机的两次载货量。可为其无人机设置路线，前往任意数量的平台，包括普通平台：依次前往，或前往库存最低处，并可设定目标库存和等待的装载量。"
 
 #: Hyperdrones.cpp
+msgctxt "Hyperdrones,PowerName"
+msgid "Power use (%)"
+msgstr "耗电量（%）"
+
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,PowerTip"
+msgid "How much power this mod's drone ports draw in this save, against their normal figures. Applies straight away, to every player.\n\nAt 0% they draw next to nothing, but still need a power line."
+msgstr "在此存档中，此模组的无人机港口相对于正常数值的耗电量。立即对所有玩家生效。\n\n设为 0% 时几乎不耗电，但仍需连接电线。"
+
+#: Hyperdrones.cpp
 msgctxt "Hyperdrones,Research"
 msgid "Hyperdrones Mk.{0}"
 msgstr "Hyperdrones Mk.{0}"

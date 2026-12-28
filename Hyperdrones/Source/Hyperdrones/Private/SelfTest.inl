@@ -483,9 +483,54 @@ struct FHyperdronesSelfTest
         return FString::JoinBy(Values, TEXT(" "), [](int32 Value) { return FString::FromInt(Value); });
     }
 
+    /** The power setting: every built port, the build menu and the grid follow it, one built at 0% included, and all come back exactly. */
+    static void Power(AHyperdronesSubsystem *Subsystem)
+    {
+        UWorld *World = Subsystem->GetWorld();
+        TWeakObjectPtr<APort> New;
+        for (const float Percent : {50.f, 200.f, 0.f, 100.f})
+        {
+            World->GetSubsystem<USessionSettingsManager>()->ForceSetOptionValue(PowerKey, Percent == 200.f ? FVariant(double(Percent)) : FVariant(Percent), World); // either number type
+            Subsystem->Tick(0.f);
+            if (Percent == 0.f)
+                if (UClass *Class = LoadClass<APort>(nullptr, TEXT("/Hyperdrones/Build_HyperDronePortMk1.Build_HyperDronePortMk1_C")))
+                {
+                    const FTransform At(FVector(0, 0, 300000));
+                    New = CastChecked<APort>(AFGBuildableSubsystem::Get(World)->BeginSpawnBuildable(Class, At));
+                    New->FinishSpawning(At);
+                }
+            const auto Right = [Percent](const APort *Port, int32 Tier) {
+                const float Now = Port->GetDefaultProducingPowerConsumption();
+                return Percent == 0.f ? Now > 0.f && Now < .01f : Now == TierRows[Tier].MW * Percent / 100.f;
+            };
+            int32 Menu = 0, Ports = 0, Built = 0;
+            for (const auto &[Class, Tier] : PortTiers)
+                Menu += Right(GetDefault<APort>(const_cast<UClass *>(Class)), Tier);
+            FString Wrong;
+            for (TActorIterator<APort> It(World); It; ++It)
+                if (const int32 *Tier = PortTiers.Find(It->GetClass()); Tier && !It->IsActorBeingDestroyed())
+                {
+                    const UFGPowerInfoComponent *Info = It->GetPowerInfo();
+                    const float Full = It->GetProducingPowerConsumption();
+                    const bool bRight = Right(*It, *Tier) && It->RunsOnPower() && Info && FMath::IsNearlyEqual(Info->GetMaximumTargetConsumption(), Full, Full * 1e-3f) &&
+                                        (!It->IsProducing() || FMath::IsNearlyEqual(Info->GetTargetConsumption(), Full, Full * 1e-3f));
+                    ++Ports, Built += bRight;
+                    if (!bRight && Wrong.IsEmpty())
+                        Wrong = FString::Printf(TEXT("; first wrong %s: %.3f MW, asks %.3f, most %.3f, producing %d"), *It->GetName(), Full, Info ? Info->GetTargetConsumption() : -1.f,
+                                                Info ? Info->GetMaximumTargetConsumption() : -1.f, It->IsProducing());
+                }
+            Check(TEXT("power use"), Menu == HyperdronesTiers && Ports > HyperdronesTiers && Built == Ports,
+                  FString::Printf(TEXT("%.0f%%: %d of %d tiers in the build menu, %d of %d built ports%s"), Percent, Menu, HyperdronesTiers, Built, Ports, *Wrong));
+        }
+        Check(TEXT("port built at 0%"), New.IsValid() && New->GetPowerInfo() && New->GetPowerInfo()->GetMaximumTargetConsumption() == TierRows[0].MW, TEXT("asks for its full power at 100%"));
+        if (New.IsValid())
+            New->Destroy();
+    }
+
     static void Report(AHyperdronesSubsystem *Subsystem)
     {
         Subsystem->GetWorldTimerManager().ClearTimer(Timer);
+        Power(Subsystem);
         for (int32 Index = 0; Index < Rigs.Num(); ++Index)
         {
             const FRig &R = Rigs[Index];

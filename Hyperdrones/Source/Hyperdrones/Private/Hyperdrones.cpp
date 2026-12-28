@@ -24,6 +24,7 @@
 #include "FGDismantleInterface.h"
 #include "FGDroneVehicle.h"
 #include "FGInventoryComponent.h"
+#include "FGPowerInfoComponent.h"
 #include "FGResearchTree.h"
 #include "Modules/ModuleManager.h"
 #include "Net/UnrealNetwork.h"
@@ -65,6 +66,11 @@ template <typename TProperty, typename TValue> void SetField(UObject *Object, co
     else
         UE_LOG(LogHyperdrones, Error, TEXT("%s has no %s: the game has changed"), *Owner->GetName(), Name);
 }
+
+float PowerUse = 1.f; // the power setting: SyncPower
+/** A whole number of MW with the setting applied. Never 0: the game gives a building that draws exactly 0 no power info, and it would
+ * go on running free once the setting is raised. So 1 kW at 0%, which every window shows as 0 MW. */
+float ScaledMW(float MW) { return PowerUse > 0.f ? FMath::Max(1.f, float(FMath::RoundToInt(MW * PowerUse))) : .001f; }
 
 TArray<FItemAmount> Items(std::initializer_list<TPair<const TCHAR *, int32>> List)
 {
@@ -195,6 +201,41 @@ void SetDrone(UClass *Class, int32 Tier, const FText &Name, const FText &Descrip
 }
 
 const TCHAR *const CostsKey = TEXT("Hyperdrones.Costs"); // session setting: HyperCosts.h
+const TCHAR *const PowerKey = TEXT("Hyperdrones.Power"); // session setting, in %
+/** The power setting's value in this world, on host and clients (HyperCosts.h, Sync). True when it has changed. */
+bool SyncPower(const UWorld *World)
+{
+    const auto *Settings = World ? World->GetSubsystem<USessionSettingsManager>() : nullptr;
+    const UFGUserSettingApplyType *Setting = Settings ? Settings->FindUserSetting(PowerKey) : nullptr;
+    if (!Setting)
+        return false;
+    const FVariant Value = Setting->GetAppliedValue();
+    const EVariantTypes Type = Value.GetType();
+    const float Percent = Type == EVariantTypes::Float    ? Value.GetValue<float>()
+                          : Type == EVariantTypes::Double ? float(Value.GetValue<double>())
+                          : Type == EVariantTypes::Int32  ? float(Value.GetValue<int32>())
+                                                          : 100.f;
+    const float Use = FMath::Clamp(FMath::RoundToFloat(Percent), 0.f, 200.f) / 100.f;
+    return Use != std::exchange(PowerUse, Use);
+}
+/** The ports' draw follows the setting: the build menu's and every new port's on the class, then the built ones and what they ask the grid for. */
+void SetPower(UWorld *World)
+{
+    const auto Set = [](UObject *Port, int32 Tier) { SetField<FFloatProperty>(Port, AFGBuildableFactory::StaticClass(), TEXT("mPowerConsumption"), ScaledMW(TierRows[Tier].MW)); };
+    for (const auto &[Class, Tier] : PortTiers)
+        Set(Class->GetDefaultObject(), Tier);
+    for (TActorIterator<AFGBuildableDroneStation> It(World); It; ++It)
+        if (const int32 *Tier = PortTiers.Find(It->GetClass()))
+        {
+            Set(*It, *Tier);
+            if (UFGPowerInfoComponent *Info = It->GetPowerInfo())
+            {
+                Info->SetMaximumTargetConsumption(It->GetProducingPowerConsumption());
+                if (It->IsProducing()) // an idle one goes on asking for its idle draw
+                    Info->SetTargetConsumption(It->GetProducingPowerConsumption());
+            }
+        }
+}
 void SetUp()
 {
     // Unlocked in step with the other Hyper mods' tiers. ponytail: amounts are a first pass; balance once played.
@@ -725,6 +766,8 @@ void AHyperdronesSubsystem::Run(FHyperdronesRoute &Route)
 void AHyperdronesSubsystem::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
+    if (SyncPower(GetWorld()))
+        SetPower(GetWorld());
     if (HasAuthority() && AFGDroneSubsystem::Get(GetWorld()))
     {
         Routes.RemoveAll([](FHyperdronesRoute &Route) {
@@ -873,12 +916,28 @@ void UHyperdronesGameInstanceModule::DispatchLifecycleEvent(ELifecyclePhase Phas
         SetUp();
     }
     if (Phase == ELifecyclePhase::INITIALIZATION)
+    {
         SessionSettings.Add(HyperCosts::Create(this, CostsKey, UHyperdronesSettingsCategory::StaticClass(), 0.f,
             NSLOCTEXT("Hyperdrones", "CostsName", "Research and build costs"),
             NSLOCTEXT("Hyperdrones", "CostsTip", "What this mod's research and buildings cost in this save. Applies straight away.\n\nStandard: the normal costs.\n\nEarly game: "
                                 "parts you can make much sooner.\n\nFree: no parts needed. Research is still done in order.\n\nDismantling gives "
                                 "back what a building costs at the time, not what you paid."),
             {NSLOCTEXT("Hyperdrones", "CostsStandard", "Standard"), NSLOCTEXT("Hyperdrones", "CostsEarly", "Early game"), NSLOCTEXT("Hyperdrones", "CostsFree", "Free")}));
+        auto *Power = NewObject<USMLSessionSetting>(this, TEXT("Power"));
+        Power->StrId = PowerKey;
+        Power->DisplayName = NSLOCTEXT("Hyperdrones", "PowerName", "Power use (%)");
+        Power->ToolTip = NSLOCTEXT("Hyperdrones", "PowerTip", "How much power this mod's drone ports draw in this save, against their normal figures. Applies straight away, "
+                                   "to every player.\n\nAt 0% they draw next to nothing, but still need a power line.");
+        Power->WidgetsToCreate = {FSettingsWidgetLocationDescriptor(UHyperdronesSettingsCategory::StaticClass(), UHyperdronesSettingsCategory::StaticClass(), nullptr, 1.f)};
+        Power->ApplyType = UFGUserSettingApplyType::StaticClass();
+        auto *Slider = NewObject<UFGUserSetting_Slider>(Power);
+        Slider->MinValue = Slider->MinDisplayValue = 0.f;
+        Slider->MaxValue = Slider->MaxDisplayValue = 200.f;
+        Slider->MaxFractionalDigits = 0;
+        Slider->DefaultSliderValue = 100.f;
+        Power->ValueSelector = Slider;
+        SessionSettings.Add(Power);
+    }
     Super::DispatchLifecycleEvent(Phase);
     if (Phase != ELifecyclePhase::POST_INITIALIZATION)
         return;

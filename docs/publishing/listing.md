@@ -73,6 +73,8 @@ A drone costs half its port's parts, rounded up. Each research unlocks that tier
 
 **Costs too high for where you are?** Each save can switch to **Early game** or **Free** costs with **Research and build costs**, in pause menu > Mod Savegame Settings.
 
+**Too much power, or too little?** **Power use (%)**, in the same place, sets what the ports draw from 0 to 200%.
+
 ## Settings
 
 Pause menu > **Mods** > **Hyperdrones**. It is your own game's preference and changes nothing for other players.
