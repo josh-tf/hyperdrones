@@ -89,13 +89,22 @@ class HYPERDRONES_API UHyperdronesHyperCategory : public UFGBuildCategory
     UHyperdronesHyperCategory();
 };
 
-/** Hyperdrones' section in the Hyper tab. */
+/** The drones' section: after the ports', in the Hyper tab and after the game's Vehicles. */
 UCLASS()
 class HYPERDRONES_API UHyperdronesSubCategory : public UFGBuildSubCategory
 {
     GENERATED_BODY()
   public:
     UHyperdronesSubCategory();
+    /** Both sections into their Hyper tab order, or after Vanilla. */
+    static void Place(bool bInTab, TSubclassOf<UFGCategory> Vanilla);
+};
+UCLASS()
+class HYPERDRONES_API UHyperdronesPortSubCategory : public UHyperdronesSubCategory
+{
+    GENERATED_BODY()
+  public:
+    UHyperdronesPortSubCategory();
 };
 
 /** Client-side preferences (pause menu > Mods): where the build menu shows ports and drones. */

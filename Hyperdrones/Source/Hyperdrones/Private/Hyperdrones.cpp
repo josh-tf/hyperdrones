@@ -371,10 +371,12 @@ void PlaceAll(bool bInTab)
             UObject *Descriptor = Class->GetDefaultObject();
             Category->CopyCompleteValue_InContainer(Descriptor, From->GetDefaultObject());
             Sections->CopyCompleteValue_InContainer(Descriptor, From->GetDefaultObject());
-            if (!bInTab)
-                continue;
-            Category->SetObjectPropertyValue_InContainer(Descriptor, HyperTab());
-            *Sections->ContainerPtrToValuePtr<TArray<TSubclassOf<UFGCategory>>>(Descriptor) = {UHyperdronesSubCategory::StaticClass()};
+            auto &In = *Sections->ContainerPtrToValuePtr<TArray<TSubclassOf<UFGCategory>>>(Descriptor);
+            if (!In.IsEmpty() && In[0])
+                UHyperdronesSubCategory::Place(bInTab, In[0]);
+            In = {Descriptor->IsA<UHyperdronesPortDescriptor>() ? UHyperdronesPortSubCategory::StaticClass() : UHyperdronesSubCategory::StaticClass()};
+            if (bInTab)
+                Category->SetObjectPropertyValue_InContainer(Descriptor, HyperTab());
         }
 }
 
@@ -875,7 +877,17 @@ UHyperdronesHyperCategory::UHyperdronesHyperCategory()
 UHyperdronesSubCategory::UHyperdronesSubCategory()
 {
     mDisplayName = NSLOCTEXT("Hyperdrones", "Section", "Hyperdrones");
-    mMenuPriority = 7.f; // after the other mods' (1 to 6)
+}
+UHyperdronesPortSubCategory::UHyperdronesPortSubCategory()
+{
+    mDisplayName = NSLOCTEXT("Hyperdrones", "SectionPorts", "Hyper Drone Ports");
+}
+void UHyperdronesSubCategory::Place(bool bInTab, TSubclassOf<UFGCategory> Vanilla)
+{
+    // In the Hyper tab after Hypermachines' machines (20 on); inline a hair after the game's section.
+    const float After = Vanilla.GetDefaultObject()->GetMenuPriorityFromInstance();
+    GetMutableDefault<UHyperdronesPortSubCategory>()->mMenuPriority = bInTab ? 50.f : After + .01f;
+    GetMutableDefault<UHyperdronesSubCategory>()->mMenuPriority = bInTab ? 51.f : After + .02f;
 }
 
 UHyperdronesConfig::UHyperdronesConfig()

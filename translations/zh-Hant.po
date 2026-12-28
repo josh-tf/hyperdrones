@@ -130,6 +130,11 @@ msgctxt "Hyperdrones,Section"
 msgid "Hyperdrones"
 msgstr "Hyperdrones"
 
+#: Hyperdrones.cpp
+msgctxt "Hyperdrones,SectionPorts"
+msgid "Hyper Drone Ports"
+msgstr "Hyper Drone Ports"
+
 #: Hyperdrones.h
 msgctxt "Hyperdrones,SettingsCategory"
 msgid "Hyperdrones"
