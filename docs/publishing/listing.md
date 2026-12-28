@@ -12,7 +12,7 @@ Drone ports and drones in six tiers plus the Flux. They carry up to 20 times as 
 ## Get started
 
 1. Research **Hyperdrones Mk.1** in the MAM's **Hyperdrones** tree.
-2. Build a **Hyper Drone Port** and place a **Hyperdrone** on it. Both are beside the game's own in the build menu.
+2. Build a **Hyper Drone Port** and place a **Hyperdrone** on it. They have their own sections in the build menu, after the game's **Vehicles**.
 3. Put fuel and cargo in the port, as with the game's.
 4. Use the port (the interact key), press **Add** on each port to fly to, then **Save**.
 

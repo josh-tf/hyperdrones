@@ -331,7 +331,7 @@ struct FHyperdronesSelfTest
                Rigs[0].Drone->GetDockedStation() == Rigs[0].Home.Get());
     }
 
-    /** The Hyper tab setting: both kinds move there and back beside the game's. */
+    /** The Hyper tab setting: both kinds move there and back beside the game's, each in its own section after the game's. */
     static void Menu(const UObject *Context)
     {
         Check(TEXT("tab setting"), TabSetting(Context->GetWorld()->GetGameInstance()) != nullptr, TEXT("in the mod's settings"));
@@ -345,10 +345,12 @@ struct FHyperdronesSelfTest
                 UFGItemDescriptor::GetSubCategories(Of, Out);
                 return Out;
             };
-            const TArray<TSubclassOf<UFGCategory>> InSections = SectionsOf(Class);
+            const TArray<TSubclassOf<UFGCategory>> InSections = SectionsOf(Class), Own = {Class->IsChildOf<UHyperdronesPortDescriptor>() ? UHyperdronesPortSubCategory::StaticClass() : UHyperdronesSubCategory::StaticClass()};
+            const float InTab = UFGCategory::GetMenuPriority(Own[0]);
             PlaceAll(false);
-            Check(FString(Ours) + TEXT(" menu"), In == HyperTab() && InSections.Num() == 1 && InSections[0] == UHyperdronesSubCategory::StaticClass() &&
-                      UFGItemDescriptor::GetCategory(Class) == UFGItemDescriptor::GetCategory(Game) && SectionsOf(Class) == SectionsOf(Game),
+            const float After = UFGCategory::GetMenuPriority(Own[0]) - UFGCategory::GetMenuPriority(SectionsOf(Game)[0]);
+            Check(FString(Ours) + TEXT(" menu"), In == HyperTab() && InSections == Own && InTab >= 50.f && After > 0.f && After < .1f &&
+                      UFGItemDescriptor::GetCategory(Class) == UFGItemDescriptor::GetCategory(Game) && SectionsOf(Class) == Own,
                   FString::Printf(TEXT("tab %s, inline %s"), *GetNameSafe(In), *GetNameSafe(UFGItemDescriptor::GetCategory(Class))));
         }
     }
