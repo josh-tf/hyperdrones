@@ -241,6 +241,7 @@ def icon(machine, stock, tier):
 
 
 def finish(name, objects, limits):
+    settle(objects)
     low, high = export(ROOT / "assets" / ("SM_%s.obj" % name), objects)
     if any(a < b for a, b in zip(low, limits[0])) or any(a > b for a, b in zip(high, limits[1])):
         raise RuntimeError("%s sticks out of the game's: %s %s" % (name, low, high))
