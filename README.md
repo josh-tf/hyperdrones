@@ -109,6 +109,12 @@ Empty your Hyper Drone Ports first, then dismantle them and their drones. They, 
 
 Use the same mod version on host and clients, and keep a backup of saves you test with.
 
+## Works with
+
+None of these are needed, but they work well together:
+
+- **[Hypermonitors](https://github.com/josh-tf/hypermonitors)**: a monitor on a Hyper Drone Port shows the items its drones bring and take, where its drone is, and how long a round trip takes.
+
 ## Help translate
 
 Hyperdrones follows your game's language: English and 12 more. They are machine translations, so corrections are welcome. See [translations](translations/README.md).
