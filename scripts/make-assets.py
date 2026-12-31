@@ -10,7 +10,7 @@ from pathlib import Path
 import unreal
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from tiers import TIERS, VANILLA  # noqa: E402
+from tiers import TIERS, VANILLA
 
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 

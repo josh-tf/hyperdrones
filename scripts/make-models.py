@@ -126,7 +126,6 @@ def engine(tail, y, z, radius, length):
 
 
 def wing(tier, side):
-    at = {(x, y, up): surface(x, side * y, up) for x, y in ((0, 355), (-8, 581)) for up in (-1, 1)}
     fans = [(-8, 581, 70, 82, 2), (0, 355, 98, 113, 3)]
     skins = {(x, y, up): surface(x + near + 6, side * y, up) for x, y, near, _, _ in fans for up in (-1, 1)}
     line = [(y, 170 - (y - 160) * .155) for y in range(250, 721, 47)]
