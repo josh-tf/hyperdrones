@@ -60,7 +60,7 @@ bool FHyperdronesWikiCaptureTest::RunTest(const FString &)
         const TSharedRef<SWidget> Slate = Window->TakeWidget();
         FWidgetRenderer Renderer(true, true);
         const float Scale = 1.5f;
-        const FVector2D Pixels = FVector2D(1040, 860) * Scale; // trimmed to the window after
+        const FVector2D Pixels = FVector2D(1300, 860) * Scale; // trimmed to the window after
         TStrongObjectPtr<UTextureRenderTarget2D> Target(FWidgetRenderer::CreateTargetFor(Pixels, TF_Bilinear, true));
         for (int32 Pass = 0; Pass < 3; ++Pass) // wrapped text settles after the first
         {

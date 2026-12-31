@@ -181,14 +181,14 @@ TSharedRef<SWidget> UHyperdronesRouteWidget::RebuildWidget()
         SVerticalBox::Slot().AutoHeight()
             [Surface(SNew(SVerticalBox) + SVerticalBox::Slot().AutoHeight()[Identity] +
                          SVerticalBox::Slot().AutoHeight().Padding(0, 8)
-                             [SNew(SHorizontalBox) + SHorizontalBox::Slot().FillWidth(1.35f).Padding(0, 0, 8, 0)[Surface(Stops, FSlateColor(PanelRaised), FMargin(14))] +
+                             [SNew(SHorizontalBox) + SHorizontalBox::Slot().FillWidth(1.6f).Padding(0, 0, 8, 0)[Surface(Stops, FSlateColor(PanelRaised), FMargin(14))] +
                               SHorizontalBox::Slot().FillWidth(1)[Surface(Ports, FSlateColor(PanelRaised), FMargin(14))]] +
                          SVerticalBox::Slot().AutoHeight()[Surface(Rules, FSlateColor(PanelRaised), FMargin(14))] + SVerticalBox::Slot().AutoHeight().Padding(0, 8, 0, 0)[Footer],
                      FSlateColor(Panel), FMargin(8))];
     // Shrunk to fit a small screen or a large interface scale.
     SAssignNew(ContentRoot, SBox)[SNew(SOverlay) + SOverlay::Slot()[Surface(SNullWidget::NullWidget, FSlateColor(FLinearColor(0, 0, 0, .38f)), FMargin(0))] +
                                   SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center).Padding(24)
-                                      [SNew(SScaleBox).Stretch(EStretch::ScaleToFit).StretchDirection(EStretchDirection::DownOnly)[SNew(SBox).WidthOverride(980)[Window]]]];
+                                      [SNew(SScaleBox).Stretch(EStretch::ScaleToFit).StretchDirection(EStretchDirection::DownOnly)[SNew(SBox).WidthOverride(1240)[Window]]]];
     Fill();
     return ContentRoot.ToSharedRef();
 }
@@ -225,8 +225,8 @@ void UHyperdronesRouteWidget::Fill()
                  Fill();
                  return FReply::Handled();
              })]] +
-             // Nothing is kept at a stop that only sends.
-             SHorizontalBox::Slot().AutoWidth().Padding(6, 0)[SNew(SBox).WidthOverride(104).Visibility(Stop.Cargo == EHyperdronesCargo::PickUp ? EVisibility::Hidden : EVisibility::Visible)[Keep]] +
+             // Nothing is kept at a stop that only sends. As wide as "Until full" is in Russian.
+             SHorizontalBox::Slot().AutoWidth().Padding(6, 0)[SNew(SBox).WidthOverride(190).Visibility(Stop.Cargo == EHyperdronesCargo::PickUp ? EVisibility::Hidden : EVisibility::Visible)[Keep]] +
              SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 4, 0)[Action(FText::FromString(TEXT("▲")), [Move, Port] { return Move(Port, -1); })] +
              SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 4, 0)[Action(FText::FromString(TEXT("▼")), [Move, Port] { return Move(Port, 1); })] +
              SHorizontalBox::Slot().AutoWidth()[Action(FText::FromString(TEXT("×")), [this, Port] {
