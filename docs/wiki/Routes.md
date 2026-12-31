@@ -88,3 +88,4 @@ It says what the route is doing now.
 - **Dismantling a stop** removes it from every route. A route with no stops left is gone, and its port works as the game's does.
 - **Routes are not copied** by blueprints or by copy and paste.
 - **Leave without saving** with **Cancel**, the interact key or Esc.
+- **Without the mouse:** Tab moves between its buttons and fields, and Enter or Space presses the button with the white outline.

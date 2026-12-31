@@ -115,7 +115,7 @@ TSharedRef<SWidget> UHyperdronesRouteWidget::RebuildWidget()
     };
     const auto TitleBar = Surface(
         SNew(SHorizontalBox) + SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center).Padding(16, 0)[Line(Port ? Port->mDisplayName : FText::GetEmpty(), 18)] +
-            SHorizontalBox::Slot().AutoWidth()[SNew(SBox).WidthOverride(54).HeightOverride(42)[Action(FText::FromString(TEXT("×")), [this] { return Close(); })]],
+            SHorizontalBox::Slot().AutoWidth()[SNew(SBox).ToolTipText(NSLOCTEXT("Hyperdrones", "UiClose", "Close")).WidthOverride(54).HeightOverride(42)[Action(FText::FromString(TEXT("×")), [this] { return Close(); })]],
         FSlateColor(Hex(TEXT("3E3E3E"))), FMargin(0));
     const auto Identity = Surface(SNew(SHorizontalBox) + SHorizontalBox::Slot().FillWidth(1).VAlign(VAlign_Center)[Line(NameOf(Home()), 16)] +
                                       SHorizontalBox::Slot().FillWidth(1.4f).HAlign(HAlign_Right).VAlign(VAlign_Center)[Line(TAttribute<FText>::CreateLambda(Status), 14, Orange, true)],
@@ -142,14 +142,14 @@ TSharedRef<SWidget> UHyperdronesRouteWidget::RebuildWidget()
         },
         [this] { return WaitsForFull(); });
     const auto Stops = SNew(SVerticalBox) + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)[Caption(NSLOCTEXT("Hyperdrones", "UiStops", "STOPS, AND THE ITEMS TO KEEP AT EACH"))] +
-                       SVerticalBox::Slot().AutoHeight()[SNew(SBox).HeightOverride(330)[SNew(SScrollBox) + SScrollBox::Slot()[SAssignNew(StopList, SVerticalBox)]]];
+                       SVerticalBox::Slot().AutoHeight()[SNew(SBox).HeightOverride(330)[SNew(SScrollBox).ScrollWhenFocusChanges(EScrollWhenFocusChanges::InstantScroll) + SScrollBox::Slot()[SAssignNew(StopList, SVerticalBox)]]];
     const auto Ports = SNew(SVerticalBox) + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)[Caption(NSLOCTEXT("Hyperdrones", "UiPorts", "OTHER PORTS"))] +
                        SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 8)[SAssignNew(SearchField, SEditableTextBox)
                                                                                  .Style(&InputStyle())
                                                                                  .HintText(NSLOCTEXT("Hyperdrones", "UiSearch", "Search"))
                                                                                  .ClearKeyboardFocusOnCommit(false)
                                                                                  .OnTextChanged_Lambda([this](const FText &) { Fill(); })] +
-                       SVerticalBox::Slot().AutoHeight()[SNew(SBox).HeightOverride(282)[SNew(SScrollBox) + SScrollBox::Slot()[SAssignNew(PortList, SVerticalBox)]]];
+                       SVerticalBox::Slot().AutoHeight()[SNew(SBox).HeightOverride(282)[SNew(SScrollBox).ScrollWhenFocusChanges(EScrollWhenFocusChanges::InstantScroll) + SScrollBox::Slot()[SAssignNew(PortList, SVerticalBox)]]];
     const auto Rules =
         SNew(SVerticalBox) +
         SVerticalBox::Slot().AutoHeight()
@@ -227,13 +227,13 @@ void UHyperdronesRouteWidget::Fill()
              })]] +
              // Nothing is kept at a stop that only sends. As wide as "Until full" is in Russian.
              SHorizontalBox::Slot().AutoWidth().Padding(6, 0)[SNew(SBox).WidthOverride(190).Visibility(Stop.Cargo == EHyperdronesCargo::PickUp ? EVisibility::Hidden : EVisibility::Visible)[Keep]] +
-             SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 4, 0)[Action(FText::FromString(TEXT("▲")), [Move, Port] { return Move(Port, -1); })] +
-             SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 4, 0)[Action(FText::FromString(TEXT("▼")), [Move, Port] { return Move(Port, 1); })] +
+             SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 4, 0)[Action(FText::FromString(TEXT("▲")), [Move, Port] { return Move(Port, -1); }, nullptr, NSLOCTEXT("Hyperdrones", "UiUp", "Up"))] +
+             SHorizontalBox::Slot().AutoWidth().Padding(0, 0, 4, 0)[Action(FText::FromString(TEXT("▼")), [Move, Port] { return Move(Port, 1); }, nullptr, NSLOCTEXT("Hyperdrones", "UiDown", "Down"))] +
              SHorizontalBox::Slot().AutoWidth()[Action(FText::FromString(TEXT("×")), [this, Port] {
                  Edited.Stops.RemoveAll([Port](const FHyperdronesStop &Each) { return Each.Port == Port; });
                  Fill();
                  return FReply::Handled();
-             })]];
+             }, nullptr, NSLOCTEXT("Hyperdrones", "UiRemove", "Remove"))]];
     }
     if (Edited.Stops.IsEmpty())
         StopList->AddSlot().AutoHeight()[Text(NSLOCTEXT("Hyperdrones", "UiNoStops", "None yet. Add ports from the list on the right."), 13, TextMuted)];
@@ -272,6 +272,7 @@ void UHyperdronesRouteWidget::Fill()
 void UHyperdronesRouteWidget::NativeConstruct()
 {
     Super::NativeConstruct();
+    SetAllNavigationRules(EUINavigationRule::Wrap, NAME_None); // Tab stays in the window
     // Focus on the window, not a field, so the Use key closes it straight away.
     SetKeyboardFocus();
 }
@@ -325,6 +326,8 @@ FReply UHyperdronesRouteWidget::NativeOnPreviewKeyDown(const FGeometry &Geometry
     // Not while typing, where it's a letter, and not on repeat, so holding the press that opened the window doesn't shut it.
     if (!Key.IsRepeat() && !IsTyping() && UFGInputLibrary::GetAbbreviatedKeyName(Pressed).EqualTo(UseKey(GetOwningPlayer())))
         return Close();
+    if (Pressed == EKeys::Tab) // the game leaves it out of its menus too
+        return FReply::Handled().SetNavigation(Key.IsShiftDown() ? EUINavigation::Previous : EUINavigation::Next, ENavigationGenesis::Keyboard);
     return Super::NativeOnPreviewKeyDown(Geometry, Key);
 }
 

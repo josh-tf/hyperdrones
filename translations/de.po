@@ -156,9 +156,19 @@ msgid "Cancel"
 msgstr "Abbrechen"
 
 #: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiClose"
+msgid "Close"
+msgstr "Schließen"
+
+#: HyperdronesWidget.cpp
 msgctxt "Hyperdrones,UiDistance"
 msgid "{0} m"
 msgstr "{0} m"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiDown"
+msgid "Down"
+msgstr "Runter"
 
 #: HyperdronesWidget.cpp
 msgctxt "Hyperdrones,UiDropOff"
@@ -251,6 +261,11 @@ msgid "OTHER PORTS"
 msgstr "ANDERE LANDEPLÄTZE"
 
 #: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiRemove"
+msgid "Remove"
+msgstr "Entfernen"
+
+#: HyperdronesWidget.cpp
 msgctxt "Hyperdrones,UiSave"
 msgid "Save"
 msgstr "Speichern"
@@ -279,6 +294,11 @@ msgstr "Der Reihe nach"
 msgctxt "Hyperdrones,UiUnnamed"
 msgid "Unnamed port"
 msgstr "Unbenannter Landeplatz"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiUp"
+msgid "Up"
+msgstr "Hoch"
 
 #: HyperdronesWidget.cpp
 msgctxt "Hyperdrones,UiWait"
