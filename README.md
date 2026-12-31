@@ -13,6 +13,8 @@ Built for Satisfactory 1.2.6 (CL520140) with SML 3.12.1. Windows client, plus Wi
 3. Put fuel and cargo in the port, as with the game's.
 4. Use the port (the interact key), press **Add** on each port to fly to, then **Save**.
 
+**[Full documentation on the wiki](https://github.com/josh-tf/hyperdrones/wiki)** · [Report a problem](https://github.com/josh-tf/hyperdrones/issues)
+
 ![Hyperdrones Mk.1 to Mk.6 and the Flux: 18 to 180 stacks a trip, at 1.5 to 16 times the speed](docs/media/lineup-drones.png)
 
 | Tier | Stacks a trip | Speed | Landing and takeoff | Port power |
@@ -36,7 +38,7 @@ Ports and drones carry lights in their tier's colour, more of them on each tier.
 
 ## Routes
 
-![The route window of a Hyper Drone Port, with four stops](docs/media/route.png)
+![The route window of a Hyper Drone Port, with four stops](docs/wiki/images/window-route.png)
 
 A route belongs to a Hyper port and is flown by that port's drone.
 
@@ -48,11 +50,11 @@ A route belongs to a Hyper port and is flown by that port's drone.
 | Wait for a load of (%) | the drone stays home until it can leave with that much of its cargo, or that much waits at a stop to pick up from. **Full load** sets 100% and no time limit |
 | But no longer than (s) | the longest it waits for that load |
 
-- **Items to keep, left blank:** the stop is skipped while its port has no room for the load.
-- **Items to keep, filled in:** leave room for a load above that number. The game keeps a drone on the pad until all of its cargo fits.
+- **Items to keep:** leave room for a load above that number, as a drone stays on the pad until all of its cargo fits. Left blank, the stop is skipped while its port has no room for the load.
 - **Something to pick up:** that stop is visited even when it needs nothing dropped off.
-- **A waiting drone makes way:** if another drone wants to land at its home port, it flies to its next stop without cargo and comes back.
 - **No stops:** the port works as the game's does. **Port menu** opens the game's own window, for its inventory, fuel and name.
+
+The wiki has [every choice in the window](https://github.com/josh-tf/hyperdrones/wiki/Routes) and [four routes to copy](https://github.com/josh-tf/hyperdrones/wiki/Example-Routes).
 
 ## Costs
 
@@ -71,18 +73,8 @@ A drone costs half its port's parts, rounded up. Each research unlocks that tier
 **Costs.** Each save has a **Research and build costs** setting, under pause menu > **Mod Savegame Settings**. It applies straight away, to every player:
 
 - **Standard:** the costs above. Changes other mods make to them, such as ContentLib patches, are kept.
-- **Early game:** parts you can make much sooner, in the table below.
+- **Early game:** parts you can make much sooner, [listed on the wiki](https://github.com/josh-tf/hyperdrones/wiki/Tiers-and-Costs#cheaper-or-free).
 - **Free:** no parts needed. Research is still done in order.
-
-| Early game | Research (MAM) | Port (a drone costs half) |
-| --- | --- | --- |
-| Mk.1 | 50 Modular Frame, 50 Motor, 200 Steel Beam | 20 Modular Frame, 20 Motor, 100 Steel Beam |
-| Mk.2 | 100 Modular Frame, 100 Motor, 100 Encased Industrial Beam | 30 Modular Frame, 30 Motor, 60 Encased Industrial Beam |
-| Mk.3 | 25 Heavy Modular Frame, 100 Motor, 200 Encased Industrial Beam | 10 Heavy Modular Frame, 40 Motor, 100 Encased Industrial Beam |
-| Mk.4 | 50 Heavy Modular Frame, 50 Computer, 200 Plastic | 20 Heavy Modular Frame, 20 Computer, 100 Plastic |
-| Mk.5 | 50 Heavy Modular Frame, 100 Computer, 200 Alclad Aluminum Sheet | 30 Heavy Modular Frame, 40 Computer, 100 Alclad Aluminum Sheet |
-| Mk.6 | 100 Heavy Modular Frame, 100 Computer, 300 Alclad Aluminum Sheet | 40 Heavy Modular Frame, 60 Computer, 200 Alclad Aluminum Sheet |
-| Flux | 100 Heavy Modular Frame, 200 Computer, 300 Alclad Aluminum Sheet, 300 Aluminum Casing | 60 Heavy Modular Frame, 80 Computer, 200 Alclad Aluminum Sheet, 200 Aluminum Casing |
 
 Dismantling gives back what a building costs at the time, not what you paid.
 
@@ -104,8 +96,6 @@ Pause menu > **Mods** > **Hyperdrones**. It is your own game's preference and ch
 ## Before you uninstall
 
 Empty your Hyper Drone Ports first, then dismantle them and their drones. They, their cargo and their routes go with the mod. Vanilla ports are not changed.
-
-[Report a problem](https://github.com/josh-tf/hyperdrones/issues)
 
 Use the same mod version on host and clients, and keep a backup of saves you test with.
 

@@ -239,6 +239,10 @@ void UHyperdronesRouteWidget::Fill()
         StopList->AddSlot().AutoHeight()[Text(NSLOCTEXT("Hyperdrones", "UiNoStops", "None yet. Add ports from the list on the right."), 13, TextMuted)];
 
     const AFGDroneSubsystem *Drones = AFGDroneSubsystem::Get(GetWorld());
+#if WITH_DEV_AUTOMATION_TESTS
+    if (FHyperdronesWikiWorld::Drones)
+        Drones = FHyperdronesWikiWorld::Drones;
+#endif
     const AFGDroneStationInfo *From = Home();
     if (!Drones || !From)
         return;

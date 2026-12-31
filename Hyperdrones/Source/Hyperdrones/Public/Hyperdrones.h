@@ -210,6 +210,9 @@ class HYPERDRONES_API AHyperdronesSubsystem : public AModSubsystem, public IFGSa
 
   private:
     friend struct FHyperdronesSelfTest;
+#if WITH_DEV_AUTOMATION_TESTS
+    friend class FHyperdronesWikiCaptureTest;
+#endif
     void Run(FHyperdronesRoute &Route);
     /** Lets the docked drone load, or not, by its route. */
     void SetLoading(FHyperdronesRoute &Route);
@@ -270,6 +273,9 @@ class HYPERDRONES_API UHyperdronesRouteWidget : public UFGInteractWidget
     virtual void ReleaseSlateResources(bool ReleaseChildren) override;
 
   private:
+#if WITH_DEV_AUTOMATION_TESTS
+    friend class FHyperdronesWikiCaptureTest;
+#endif
     /** Both lists anew: the stops in order, and the other ports the search leaves. */
     void Fill();
     FReply Save();

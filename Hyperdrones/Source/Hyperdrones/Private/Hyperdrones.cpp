@@ -813,6 +813,10 @@ void UHyperdronesRemoteCallObject::Server_SetRoute_Implementation(const FHyperdr
 
 AHyperdronesSubsystem *HyperdronesStore(const UObject *Context)
 {
+#if WITH_DEV_AUTOMATION_TESTS
+    if (FHyperdronesWikiWorld::Store)
+        return FHyperdronesWikiWorld::Store;
+#endif
     UWorld *World = Context ? Context->GetWorld() : nullptr;
     auto *Manager = World ? World->GetSubsystem<USubsystemActorManager>() : nullptr;
     return Manager ? Manager->GetSubsystemActor<AHyperdronesSubsystem>() : nullptr;
