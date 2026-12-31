@@ -156,9 +156,19 @@ msgid "Cancel"
 msgstr "キャンセル"
 
 #: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiClose"
+msgid "Close"
+msgstr "閉じる"
+
+#: HyperdronesWidget.cpp
 msgctxt "Hyperdrones,UiDistance"
 msgid "{0} m"
 msgstr "{0} m"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiDown"
+msgid "Down"
+msgstr "下へ"
 
 #: HyperdronesWidget.cpp
 msgctxt "Hyperdrones,UiDropOff"
@@ -251,6 +261,11 @@ msgid "OTHER PORTS"
 msgstr "その他のポート"
 
 #: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiRemove"
+msgid "Remove"
+msgstr "削除"
+
+#: HyperdronesWidget.cpp
 msgctxt "Hyperdrones,UiSave"
 msgid "Save"
 msgstr "保存"
@@ -279,6 +294,11 @@ msgstr "順番に"
 msgctxt "Hyperdrones,UiUnnamed"
 msgid "Unnamed port"
 msgstr "名前のないポート"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiUp"
+msgid "Up"
+msgstr "上へ"
 
 #: HyperdronesWidget.cpp
 msgctxt "Hyperdrones,UiWait"

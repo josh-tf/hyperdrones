@@ -156,9 +156,19 @@ msgid "Cancel"
 msgstr "Скасувати"
 
 #: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiClose"
+msgid "Close"
+msgstr "Закрити"
+
+#: HyperdronesWidget.cpp
 msgctxt "Hyperdrones,UiDistance"
 msgid "{0} m"
 msgstr "{0} м"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiDown"
+msgid "Down"
+msgstr "Униз"
 
 #: HyperdronesWidget.cpp
 msgctxt "Hyperdrones,UiDropOff"
@@ -251,6 +261,11 @@ msgid "OTHER PORTS"
 msgstr "ІНШІ ПОРТИ"
 
 #: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiRemove"
+msgid "Remove"
+msgstr "Прибрати"
+
+#: HyperdronesWidget.cpp
 msgctxt "Hyperdrones,UiSave"
 msgid "Save"
 msgstr "Зберегти"
@@ -279,6 +294,11 @@ msgstr "По черзі"
 msgctxt "Hyperdrones,UiUnnamed"
 msgid "Unnamed port"
 msgstr "Порт без назви"
+
+#: HyperdronesWidget.cpp
+msgctxt "Hyperdrones,UiUp"
+msgid "Up"
+msgstr "Угору"
 
 #: HyperdronesWidget.cpp
 msgctxt "Hyperdrones,UiWait"
