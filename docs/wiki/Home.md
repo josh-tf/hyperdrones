@@ -27,7 +27,7 @@ Problems and suggestions go to [GitHub issues](https://github.com/josh-tf/hyperd
 
 Satisfactory 1.2.6 (CL520140) with SML 3.12.1. Windows client, plus Windows and Linux dedicated servers. Use the same mod version on the host and every client.
 
-Hyperdrones is in beta: keep a backup of your saves. This wiki describes version 0.4.1.
+Hyperdrones is in beta: keep a backup of your saves. This wiki describes version 0.4.2.
 
 ## Works well with
 
